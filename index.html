@@ -3,283 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Right Guard · Project Dashboard</title>
+  <title>Right Guard · 고려대학교 차세대통신학과</title>
+  <meta name="description" content="고려대학교 차세대통신학과 CRP 공감형 Right Guard팀 웹사이트예요. 책상 위의 책을 펼쳐 프로젝트 소개, 3D 메타버스 시연, 효과 비교로 이동해요.">
   <link rel="icon" href="ku-emblem.webp">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <style>
-:root {
-  --abyss: #05080b;
-  --face-top: #12303a;
-  --face: #0b1a20;
-  --face-deep: #071014;
-  --gold-hi: #f2dfb1;
-  --gold: #c49a5a;
-  --gold-lo: #6e5330;
-  --cr-hi: #c93a56;
-  --cr: #a01334;
-  --cr-mid: #880024;
-  --cr-lo: #4a0011;
-  --ivory: #efe6d2;
-  --body: #b9b2a3;
-  --muted: #8e887b;
-  --teal: #73d2de;
-  --signal: #ff7a6b;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  color: var(--ivory);
-  background: var(--abyss);
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  word-break: keep-all;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: clamp(24px, 5vh, 48px) 16px clamp(20px, 4vh, 36px);
-  overflow-x: hidden;
-}
-/* 본관 사진 위에 거의 불투명한 어둠 — 게임에서 증강을 고를 때 뒤 화면이 어두워지는 느낌 */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(70% 60% at 50% 58%, rgba(10, 30, 38, .55) 0%, rgba(5, 8, 11, 0) 70%),
-    linear-gradient(rgba(5, 8, 11, .64), rgba(5, 8, 11, .8)),
-    url('ku_image.webp?v=3') center / cover no-repeat;
-}
-
-/* ── 머리말: 학과 + 프로젝트 이름 */
-.masthead {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  text-align: left;
-}
-.dept { display: flex; align-items: center; gap: 16px; }
-.emblem { width: 58px; height: auto; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)); }
-.dept-name strong { display: block; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; color: var(--ivory); }
-.dept-name span { display: block; margin-top: 5px; font-size: 13px; line-height: 1.35; color: var(--body); letter-spacing: .01em; }
-.rule { width: 1px; height: 64px; background: linear-gradient(transparent, var(--gold), transparent); }
-.project h1 { margin: 0; font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: -0.015em; color: var(--ivory); }
-.project p { margin: 9px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .24em; color: var(--gold); }
-
-.prompt { margin: clamp(22px, 4.5vh, 40px) 0 clamp(20px, 3.8vh, 32px); font-size: 17px; font-weight: 500; color: #d8d1c2; letter-spacing: .01em; text-align: center; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
-.prompt .nw { white-space: nowrap; }
-
-/* ── 카드 3장 */
-.cards {
-  display: flex;
-  justify-content: center;
-  gap: clamp(18px, 2.6vw, 36px);
-  perspective: 1400px;
-}
-.slot { display: flex; flex-direction: column; align-items: center; gap: 16px; animation: deal .75s cubic-bezier(.2, .85, .25, 1) both; animation-delay: calc(var(--i) * 130ms + 120ms); }
-@keyframes deal {
-  from { opacity: 0; transform: translateY(54px) rotateX(10deg) scale(.94); }
-  to { opacity: 1; transform: none; }
-}
-.aug {
-  --cut: 18px;
-  display: flex;
-  flex: 1 1 auto;
-  width: clamp(240px, 28vw, 304px);
-  min-height: clamp(400px, 56vh, 468px);
-  color: inherit;
-  text-decoration: none;
-  outline: none;
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .6));
-  transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s;
-}
-.aug-frame {
-  display: flex;
-  flex: 1 1 auto;
-  padding: 6px;
-  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
-  background: linear-gradient(158deg, var(--cr-hi) 0%, var(--cr) 18%, var(--cr-lo) 46%, var(--cr-mid) 66%, var(--cr-hi) 100%);
-  transition: filter .35s;
-}
-.aug-face {
-  --c2: 15.5px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 1 1 auto;
-  padding: clamp(26px, 4.4vh, 38px) 24px 28px;
-  text-align: center;
-  clip-path: polygon(var(--c2) 0, calc(100% - var(--c2)) 0, 100% var(--c2), 100% calc(100% - var(--c2)), calc(100% - var(--c2)) 100%, var(--c2) 100%, 0 calc(100% - var(--c2)), 0 var(--c2));
-  background: radial-gradient(130% 62% at 50% 0%, var(--face-top) 0%, var(--face) 52%, var(--face-deep) 100%);
-}
-/* 안쪽 금색 실선 + 위·아래 가운데 보석 */
-.aug-line { position: absolute; inset: 10px; border: 1px solid rgba(201, 58, 86, .4); border-radius: 10px; pointer-events: none; }
-.aug-line::before, .aug-line::after {
-  content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4.5px;
-  background: var(--cr-hi); transform: rotate(45deg); box-shadow: 0 0 0 3px var(--face);
-}
-.aug-line::before { top: -5px; }
-.aug-line::after { bottom: -5px; background: var(--cr); }
-
-.medal { width: clamp(92px, 13vh, 116px); height: auto; flex: none; overflow: visible; }
-.medal-ticks { fill: none; stroke: var(--cr-hi); stroke-opacity: .7; stroke-width: 2; stroke-linecap: round; transform-origin: 60px 60px; transition: transform .6s cubic-bezier(.2, .8, .2, 1), stroke-opacity .35s; }
-.aug-title { margin-top: clamp(14px, 2.6vh, 22px); font-size: clamp(19px, 2.2vw, 25px); white-space: nowrap; font-weight: 700; letter-spacing: -0.01em; color: var(--ivory); }
-.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
-.chips span { padding: 3px 8px 4px; border-radius: 3px; font-size: 12px; font-weight: 600; color: #cfc6b2; background: #24323b; box-shadow: inset 0 0 0 1px rgba(239, 217, 166, .12); }
-.aug-desc { margin-top: clamp(14px, 2.6vh, 22px); max-width: 236px; font-size: 14.5px; line-height: 1.62; color: var(--body); word-break: keep-all; }
-.aug-desc em { font-style: normal; font-weight: 600; white-space: nowrap; }
-.nw { white-space: nowrap; }
-.hl-gold { color: #e9c983; }
-.hl-teal { color: var(--teal); }
-.hl-red { color: var(--signal); }
-
-/* 고를 때: 떠오르며 테두리가 밝아짐 */
-.aug:hover, .aug:focus-visible {
-  transform: translateY(-12px);
-  filter: drop-shadow(0 0 20px rgba(196, 30, 62, .6)) drop-shadow(0 26px 34px rgba(0, 0, 0, .65));
-}
-.aug:hover .aug-frame, .aug:focus-visible .aug-frame { filter: brightness(1.22) saturate(1.05); }
-.aug:hover .medal-ticks, .aug:focus-visible .medal-ticks { transform: rotate(30deg); stroke-opacity: 1; }
-.aug:active { transform: translateY(-6px) scale(.985); }
-.aug:focus-visible .aug-line { border-color: rgba(226, 110, 132, .85); }
-
-.slogan { margin: clamp(26px, 4.5vh, 44px) 0 0; font-size: 14px; color: var(--body); text-align: center; text-shadow: 0 1px 10px rgba(0, 0, 0, .85); }
-.slogan b { color: #e9c983; font-weight: 700; }
-
-/* 노트북처럼 낮은 화면 */
-@media (max-height: 780px) and (min-width: 761px) {
-  .project h1 { font-size: 40px; }
-  .emblem { width: 50px; }
-  .aug { min-height: clamp(380px, 60vh, 440px); }
-}
-/* 태블릿 */
-@media (max-width: 1000px) and (min-width: 761px) {
-  .aug-desc { font-size: 13.5px; }
-  .masthead { gap: 20px; }
-  .project h1 { font-size: 38px; }
-}
-/* 휴대폰: 세로로 한 장씩 */
-@media (max-width: 760px) {
-  .masthead { flex-direction: column; gap: 14px; text-align: center; }
-  .dept { gap: 12px; text-align: left; }
-  .emblem { width: 44px; }
-  .dept-name strong { font-size: 19px; }
-  .dept-name span { font-size: 11.5px; }
-  .rule { width: 72px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .project h1 { font-size: 36px; }
-  .cards { flex-direction: column; align-items: center; gap: 20px; width: 100%; }
-  .slot { width: 100%; max-width: 400px; }
-  .aug { width: 100%; min-height: 0; }
-  .aug-face { padding: 26px 22px 24px; }
-  .medal { width: 84px; }
-  .aug-title { margin-top: 12px; font-size: 22px; white-space: normal; }
-  .aug-desc { margin-top: 12px; max-width: 320px; font-size: 14px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .slot { animation: none; }
-  .aug, .aug-frame, .medal-ticks { transition: none; }
-  .aug:hover, .aug:focus-visible { transform: none; }
-}
-  </style>
+  <link rel="stylesheet" href="assets/book.css?v=2">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/book.js?v=2" defer></script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="rg-gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#dc6a80"/><stop offset=".45" stop-color="#a01334"/><stop offset="1" stop-color="#4a0011"/>
-      </linearGradient>
-      <radialGradient id="rg-medal" cx=".5" cy=".38" r=".7">
-        <stop offset="0" stop-color="#1d4049"/><stop offset=".7" stop-color="#0d1d23"/><stop offset="1" stop-color="#081115"/>
-      </radialGradient>
-    </defs>
-  </svg>
+  <h1 class="sr-only">Right Guard — 고려대학교 차세대통신학과 CRP 공감형 프로젝트</h1>
 
-  <header class="masthead">
-    <div class="dept">
-      <img class="emblem" src="ku-emblem.webp" alt="고려대학교 엠블럼" width="164" height="220">
-      <div class="dept-name">
-        <strong>고려대학교 차세대통신학과</strong>
-        <span>Korea University Department of<br>Next Generation Telecommunication</span>
+  <div class="room">
+    <div class="wall" aria-hidden="true"></div>
+    <div class="desk" aria-hidden="true"></div>
+    <div class="lamp" aria-hidden="true"><span class="lamp-glow"></span><span class="lamp-pole"></span><span class="lamp-base"></span><span class="lamp-shade"></span></div>
+
+    <div class="stage">
+      <div class="tome" id="tome" data-phase="closed">
+        <div class="tome-shadow" aria-hidden="true"></div>
+        <div class="tome-tilt">
+          <div class="tome-pos" id="tome-pos">
+            <div class="board" aria-hidden="true"></div>
+            <section class="page page-r paper-r" id="page-r" aria-label="오른쪽 면">
+              <div class="page-body" id="slot-r"></div>
+            </section>
+            <div class="cover">
+              <div class="cover-front" aria-hidden="true">
+                <div class="cover-frame">
+                  <p class="cover-top">CRP 공감형 프로젝트</p>
+                  <div class="cover-mid">
+                    <img class="cover-emblem" src="ku-emblem.webp" alt="" width="164" height="220">
+                    <p class="cover-title">Right Guard</p>
+                    <p class="cover-sub">Right Turn, Right Time</p>
+                  </div>
+                  <p class="cover-foot">고려대학교 차세대통신학과</p>
+                </div>
+                <span class="ribbon"></span>
+              </div>
+              <div class="cover-inside">
+                <section class="page page-l paper-l" id="page-l" aria-label="왼쪽 면">
+                  <div class="page-body" id="slot-l"></div>
+                </section>
+              </div>
+            </div>
+            <div class="gutter" id="gutter" aria-hidden="true"></div>
+            <!-- 책상에 놓였을 때 보이는 아래쪽 모서리(종이 묶음 두께) -->
+            <div class="tail" aria-hidden="true"></div>
+            <!-- 마지막 장에서 덮은 뒤 뒤집어 앞표지로 돌리는 책 -->
+            <div class="flip" id="flip" aria-hidden="true">
+              <span class="edge edge-l"></span><span class="edge edge-r"></span><span class="edge edge-t"></span><span class="edge edge-b"></span>
+              <div class="flip-face cloth" id="flip-front"></div>
+              <div class="flip-face cloth cloth-back" id="flip-back">
+                <div class="cover-frame">
+                  <p class="cover-top">RIGHT GUARD</p>
+                  <div class="cover-mid">
+                    <p class="cover-sub">Right Turn, Right Time</p>
+                    <p class="back-line">보행자 보호 중심의 교통안전 체계 제안</p>
+                  </div>
+                  <img class="back-emblem" src="ku-emblem.webp" alt="" width="164" height="220">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="open-hit" id="open-hit" type="button" aria-label="Right Guard 책 펼치기"></button>
       </div>
     </div>
-    <span class="rule" aria-hidden="true"></span>
-    <div class="project">
-      <h1>Right Guard</h1>
-      <p>PROJECT DASHBOARD</p>
+
+    <div class="dock">
+      <p class="hint" id="hint">책을 누르면 펼쳐져요</p>
+      <div class="controls" id="controls" hidden>
+        <button class="ctl" type="button" data-go="prev" aria-label="이전 장">←</button>
+        <span class="count" id="count" aria-live="polite"></span>
+        <button class="ctl" type="button" data-go="next" aria-label="다음 장">→</button>
+        <button class="ctl" type="button" data-go="close">책 덮기</button>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <p class="prompt">CRP 공감형 <span class="nw">Right Guard팀</span> 웹사이트에 <span class="nw">오신 걸 환영합니다.</span></p>
-
-  <main class="cards">
-      <div class="slot" style="--i:0">
-        <a class="aug" href="about.html" target="_blank" rel="noopener noreferrer" aria-labelledby="t0" aria-describedby="d0">
-          <span class="aug-frame"><span class="aug-face">
-            <span class="aug-line" aria-hidden="true"></span>
-            <svg class="medal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-            <path class="medal-ticks" d="M111.00 60.00L118.00 60.00M109.26 73.20L114.57 74.62M104.17 85.50L110.23 89.00M96.06 96.06L99.95 99.95M85.50 104.17L89.00 110.23M73.20 109.26L74.62 114.57M60.00 111.00L60.00 118.00M46.80 109.26L45.38 114.57M34.50 104.17L31.00 110.23M23.94 96.06L20.05 99.95M15.83 85.50L9.77 89.00M10.74 73.20L5.43 74.62M9.00 60.00L2.00 60.00M10.74 46.80L5.43 45.38M15.83 34.50L9.77 31.00M23.94 23.94L20.05 20.05M34.50 15.83L31.00 9.77M46.80 10.74L45.38 5.43M60.00 9.00L60.00 2.00M73.20 10.74L74.62 5.43M85.50 15.83L89.00 9.77M96.06 23.94L99.95 20.05M104.17 34.50L110.23 31.00M109.26 46.80L114.57 45.38"/>
-            <circle cx="60" cy="60" r="47" fill="url(#rg-medal)" stroke="url(#rg-gold)" stroke-width="3"/>
-            <circle cx="60" cy="60" r="40.5" fill="none" stroke="#c93a56" stroke-opacity=".35"/>
-            <rect x="33.5" y="44" width="53" height="32" rx="4" fill="#0e2128" stroke="#efe3c4" stroke-width="2.4"/>
-            <circle cx="39.6" cy="50.2" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="44.7" cy="50.2" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="49.8" cy="50.2" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="54.9" cy="50.2" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="60.0" cy="50.2" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="65.1" cy="50.2" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="70.2" cy="50.2" r="2.05" fill="#f6e7c1"/><circle cx="75.3" cy="50.2" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="80.4" cy="50.2" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="39.6" cy="55.6" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="44.7" cy="55.6" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="49.8" cy="55.6" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="54.9" cy="55.6" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="60.0" cy="55.6" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="65.1" cy="55.6" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="70.2" cy="55.6" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="75.3" cy="55.6" r="2.05" fill="#f6e7c1"/><circle cx="80.4" cy="55.6" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="39.6" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="44.7" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="49.8" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="54.9" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="60.0" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="65.1" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="70.2" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="75.3" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="80.4" cy="61.0" r="2.05" fill="#f6e7c1"/><circle cx="39.6" cy="66.4" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="44.7" cy="66.4" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="49.8" cy="66.4" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="54.9" cy="66.4" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="60.0" cy="66.4" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="65.1" cy="66.4" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="70.2" cy="66.4" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="75.3" cy="66.4" r="2.05" fill="#f6e7c1"/><circle cx="80.4" cy="66.4" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="39.6" cy="71.8" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="44.7" cy="71.8" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="49.8" cy="71.8" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="54.9" cy="71.8" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="60.0" cy="71.8" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="65.1" cy="71.8" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="70.2" cy="71.8" r="2.05" fill="#f6e7c1"/><circle cx="75.3" cy="71.8" r="1.6" fill="#efe3c4" fill-opacity=".16"/><circle cx="80.4" cy="71.8" r="1.6" fill="#efe3c4" fill-opacity=".16"/>
-            <rect x="57.2" y="76" width="5.6" height="7.5" fill="#b8213f"/>
-            <rect x="49" y="83" width="22" height="3.6" rx="1.8" fill="#b8213f"/>
-          </svg>
-            <span class="aug-title" id="t0">Right Guard란?</span>
-            <span class="chips"><span>프로젝트 소개</span><span>기기 설명</span></span>
-            <span class="aug-desc" id="d0">우회전하는 운전자에게 <em class="hl-gold">건너려는 보행자</em>를 먼저 알려 주는 장치예요. 왜 시작했고 <em class="hl-teal">어떻게 작동하는지</em>, 지금까지 걸어온 길과 <em class="hl-red">보문역 시범 설치</em> 계획까지 담았어요.</span>
-          </span></span>
-        </a>
+  <!-- 책의 각 장. 자바스크립트가 이 목록을 읽어 책 면에 넣고, 자바스크립트가 없으면 이 목록이 그대로 보인다 -->
+  <ol class="chapters" id="chapters">
+    <li class="chapter" data-label="인사말">
+      <div class="side" data-side="l">
+        <div class="sheet sheet-title">
+          <img class="emblem" src="ku-emblem.webp" alt="고려대학교 엠블럼" width="164" height="220">
+          <p class="dept">고려대학교 차세대통신학과</p>
+          <p class="dept-en">Korea University Department of<br>Next Generation Telecommunication</p>
+          <p class="motto"><b>Right Turn, Right Time:</b> 보행자 보호 중심의 교통안전 체계 제안</p>
+        </div>
       </div>
-      <div class="slot" style="--i:1">
-        <a class="aug" href="RightGuard_Metaverse.html#sandbox" target="_blank" rel="noopener noreferrer" aria-labelledby="t1" aria-describedby="d1">
-          <span class="aug-frame"><span class="aug-face">
-            <span class="aug-line" aria-hidden="true"></span>
-            <svg class="medal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-            <path class="medal-ticks" d="M111.00 60.00L118.00 60.00M109.26 73.20L114.57 74.62M104.17 85.50L110.23 89.00M96.06 96.06L99.95 99.95M85.50 104.17L89.00 110.23M73.20 109.26L74.62 114.57M60.00 111.00L60.00 118.00M46.80 109.26L45.38 114.57M34.50 104.17L31.00 110.23M23.94 96.06L20.05 99.95M15.83 85.50L9.77 89.00M10.74 73.20L5.43 74.62M9.00 60.00L2.00 60.00M10.74 46.80L5.43 45.38M15.83 34.50L9.77 31.00M23.94 23.94L20.05 20.05M34.50 15.83L31.00 9.77M46.80 10.74L45.38 5.43M60.00 9.00L60.00 2.00M73.20 10.74L74.62 5.43M85.50 15.83L89.00 9.77M96.06 23.94L99.95 20.05M104.17 34.50L110.23 31.00M109.26 46.80L114.57 45.38"/>
-            <circle cx="60" cy="60" r="47" fill="url(#rg-medal)" stroke="url(#rg-gold)" stroke-width="3"/>
-            <circle cx="60" cy="60" r="40.5" fill="none" stroke="#c93a56" stroke-opacity=".35"/>
-            <path d="M42.91 68.31A14 14 0 0 1 53.86 80.05" fill="none" stroke="#efe3c4" stroke-width="3" stroke-linecap="round"/>
-            <path d="M45.20 57.55A25 25 0 0 1 64.76 78.52" fill="none" stroke="#efe3c4" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
-            <path d="M47.48 46.79A36 36 0 0 1 75.65 76.99" fill="none" stroke="#efe3c4" stroke-opacity=".42" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="40" cy="82" r="5.2" fill="#b8213f"/>
-            <circle cx="79" cy="45" r="4.3" fill="#f6e7c1"/>
-            <path d="M78.2 51.5l-1.6 11.5M77 63l-5 9.5M77 63l5.8 8.4M71.6 56.8l13.2-1.4" fill="none" stroke="#f6e7c1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-            <span class="aug-title" id="t1">직접 조작 시연</span>
-            <span class="chips"><span>3D 메타버스</span><span>장치 연동</span></span>
-            <span class="aug-desc" id="d1">보문역 사거리 3D 메타버스의 <em class="hl-gold">관제 화면</em>이 열려요. 보행자를 보내고 센서 범위와 걸음 속도를 바꿔 가며 Right Guard의 판단을 직접 확인해요. 실제 LED 장치와 <em class="hl-teal">USB</em>로 연결할 수도 있어요.</span>
-          </span></span>
-        </a>
+      <div class="side" data-side="r">
+        <div class="sheet sheet-hello">
+          <p class="kicker">RIGHT GUARD</p>
+          <h2 class="hello">안녕하세요,<br>고려대학교 차세대통신학과의<br><em>Right Guard</em> 입니다.</h2>
+          <p class="lead">CRP 공감형 Right Guard팀 웹사이트에 오신 걸 환영합니다.</p>
+          <p class="turn-hint"><span class="h-only">오른쪽</span><span class="v-only">아래</span> 면을 누르면 다음 장으로 넘어가요</p>
+        </div>
       </div>
-      <div class="slot" style="--i:2">
-        <a class="aug" href="compare.html" target="_blank" rel="noopener noreferrer" aria-labelledby="t2" aria-describedby="d2">
-          <span class="aug-frame"><span class="aug-face">
-            <span class="aug-line" aria-hidden="true"></span>
-            <svg class="medal" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-            <path class="medal-ticks" d="M111.00 60.00L118.00 60.00M109.26 73.20L114.57 74.62M104.17 85.50L110.23 89.00M96.06 96.06L99.95 99.95M85.50 104.17L89.00 110.23M73.20 109.26L74.62 114.57M60.00 111.00L60.00 118.00M46.80 109.26L45.38 114.57M34.50 104.17L31.00 110.23M23.94 96.06L20.05 99.95M15.83 85.50L9.77 89.00M10.74 73.20L5.43 74.62M9.00 60.00L2.00 60.00M10.74 46.80L5.43 45.38M15.83 34.50L9.77 31.00M23.94 23.94L20.05 20.05M34.50 15.83L31.00 9.77M46.80 10.74L45.38 5.43M60.00 9.00L60.00 2.00M73.20 10.74L74.62 5.43M85.50 15.83L89.00 9.77M96.06 23.94L99.95 20.05M104.17 34.50L110.23 31.00M109.26 46.80L114.57 45.38"/>
-            <circle cx="60" cy="60" r="47" fill="url(#rg-medal)" stroke="url(#rg-gold)" stroke-width="3"/>
-            <circle cx="60" cy="60" r="40.5" fill="none" stroke="#c93a56" stroke-opacity=".35"/>
-            <path d="M35 83.5h50" fill="none" stroke="#efe3c4" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
-            <rect x="39" y="62" width="16" height="21.5" rx="2.5" fill="#efe3c4" fill-opacity=".34"/>
-            <rect x="65" y="44" width="16" height="39.5" rx="2.5" fill="#b8213f"/>
-            <path d="M44.5 54.5C50 45.5 57.5 39.5 67.5 35.2" fill="none" stroke="#f6e7c1" stroke-width="3" stroke-linecap="round"/>
-            <path d="M61.6 32.4l6.6 2.5-3.2 6.2" fill="none" stroke="#f6e7c1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-            <span class="aug-title" id="t2">효과 비교</span>
-            <span class="chips"><span>장치 있을 때 vs 없을 때</span><span>측정 지표</span></span>
-            <span class="aug-desc" id="d2">같은 보문역 사거리, 같은 사람과 차로 <em class="hl-gold">장치 없음</em>과 <em class="hl-teal">Right Guard 설치</em>를 나란히 돌려요. <em class="hl-red">일시정지 이행률</em>, 감지 성공률, 오감지율을 한눈에 비교해요.</span>
-          </span></span>
-        </a>
+    </li>
+    <li class="chapter" data-label="Right Guard란?">
+      <div class="side" data-side="l">
+        <div class="sheet sheet-card">
+          <p class="chap-no">01</p>
+          <h2 class="chap-title">Right Guard란?</h2>
+          <p class="chips"><span>프로젝트 소개</span><span>기기 설명</span></p>
+          <p class="chap-desc">우회전하는 운전자에게 <em class="hl-gold">건너려는 보행자</em>를 먼저 알려 주는 장치예요. 왜 시작했고 <em class="hl-teal">어떻게 작동하는지</em>, 지금까지 걸어온 길과 <em class="hl-red">보문역 시범 설치</em> 계획까지 담았어요.</p>
+          <a class="go" href="about.html" target="_blank" rel="noopener noreferrer">바로 가기<span class="sr-only"> — Right Guard란? (새 탭)</span> <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-  </main>
-
-  <p class="slogan"><b>Right Turn, Right Time:</b> 보행자 보호 중심의 교통안전 체계 제안</p>
-
+      <div class="side" data-side="r">
+        <figure class="sheet sheet-shot">
+          <div class="shot"><img src="assets/shots/about.webp" alt="Right Guard란? 페이지 첫 화면" width="960" height="600" loading="lazy"></div>
+          <figcaption>프로젝트 소개 페이지</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li class="chapter" data-label="직접 조작 시연">
+      <div class="side" data-side="l">
+        <div class="sheet sheet-card">
+          <p class="chap-no">02</p>
+          <h2 class="chap-title">직접 조작 시연</h2>
+          <p class="chips"><span>3D 메타버스</span><span>장치 연동</span></p>
+          <p class="chap-desc">보문역 사거리 3D 메타버스의 <em class="hl-gold">관제 화면</em>이 열려요. 보행자를 보내고 센서 범위와 걸음 속도를 바꿔 가며 Right Guard의 판단을 직접 확인해요. 실제 LED 장치와 <em class="hl-teal">USB</em>로 연결할 수도 있어요.</p>
+          <a class="go" href="RightGuard_Metaverse.html#sandbox" target="_blank" rel="noopener noreferrer">바로 가기<span class="sr-only"> — 직접 조작 시연 (새 탭)</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="side" data-side="r">
+        <figure class="sheet sheet-shot">
+          <div class="shot"><img src="assets/shots/metaverse.webp" alt="보문역 사거리 3D 메타버스 관제 화면" width="960" height="600" loading="lazy"></div>
+          <figcaption>3D 메타버스 관제 화면</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li class="chapter" data-label="효과 비교">
+      <div class="side" data-side="l">
+        <div class="sheet sheet-card">
+          <p class="chap-no">03</p>
+          <h2 class="chap-title">효과 비교</h2>
+          <p class="chips"><span>장치 있을 때 vs 없을 때</span><span>측정 지표</span></p>
+          <p class="chap-desc">같은 보문역 사거리, 같은 사람과 차로 <em class="hl-gold">장치 없음</em>과 <em class="hl-teal">Right Guard 설치</em>를 나란히 돌려요. <em class="hl-red">일시정지 이행률</em>, 감지 성공률, 오감지율을 한눈에 비교해요.</p>
+          <a class="go" href="compare.html" target="_blank" rel="noopener noreferrer">바로 가기<span class="sr-only"> — 효과 비교 (새 탭)</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="side" data-side="r">
+        <figure class="sheet sheet-shot">
+          <div class="shot"><img src="assets/shots/compare.webp" alt="장치 없음과 Right Guard 설치를 나란히 비교하는 화면" width="960" height="600" loading="lazy"></div>
+          <figcaption>장치 있을 때 vs 없을 때</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li class="chapter" data-label="차세대통신학과">
+      <div class="side" data-side="l">
+        <div class="sheet sheet-card">
+          <p class="chap-no">학과 소개</p>
+          <h2 class="chap-title">고려대학교<br>차세대통신학과</h2>
+          <p class="chips"><span>Next Generation Telecommunication</span></p>
+          <p class="chap-desc">Right Guard는 고려대학교 차세대통신학과 학생들이 <em class="hl-gold">KU CreativeX 창의연구 프로젝트(CRP)</em>로 만들었어요. 학과 소개와 교육과정, 새 소식은 <em class="hl-teal">학과 공식 사이트</em>에서 볼 수 있어요.</p>
+          <a class="go" href="http://ce.korea.ac.kr/main/main.html#HOME" target="_blank" rel="noopener noreferrer">학과 사이트 가기<span class="sr-only"> (새 탭)</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="side" data-side="r">
+        <figure class="sheet sheet-shot">
+          <div class="shot shot-photo"><img src="ku_image.webp" alt="고려대학교 본관" width="2400" height="1687" loading="lazy"></div>
+          <figcaption>고려대학교 본관</figcaption>
+        </figure>
+      </div>
+    </li>
+  </ol>
 </body>
 </html>
