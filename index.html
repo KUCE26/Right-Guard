@@ -7,9 +7,9 @@
   <meta name="description" content="고려대학교 차세대통신학과 CRP 공감형 Right Guard팀 웹사이트예요. 책상 위의 책을 펼쳐 프로젝트 소개, 3D 메타버스 시연, 효과 비교로 이동해요.">
   <link rel="icon" href="ku-emblem.webp">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="assets/book.css?v=1">
+  <link rel="stylesheet" href="assets/book.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/book.js?v=1" defer></script>
+  <script src="assets/book.js?v=2" defer></script>
 </head>
 <body>
   <h1 class="sr-only">Right Guard — 고려대학교 차세대통신학과 CRP 공감형 프로젝트</h1>
@@ -17,7 +17,7 @@
   <div class="room">
     <div class="wall" aria-hidden="true"></div>
     <div class="desk" aria-hidden="true"></div>
-    <div class="lamp" aria-hidden="true"><span class="lamp-pole"></span><span class="lamp-base"></span></div>
+    <div class="lamp" aria-hidden="true"><span class="lamp-glow"></span><span class="lamp-pole"></span><span class="lamp-base"></span><span class="lamp-shade"></span></div>
 
     <div class="stage">
       <div class="tome" id="tome" data-phase="closed">
@@ -48,9 +48,25 @@
               </div>
             </div>
             <div class="gutter" id="gutter" aria-hidden="true"></div>
-            <button class="open-hit" id="open-hit" type="button" aria-label="Right Guard 책 펼치기"></button>
+            <!-- 책상에 놓였을 때 보이는 아래쪽 모서리(종이 묶음 두께) -->
+            <div class="tail" aria-hidden="true"></div>
+            <!-- 마지막 장에서 덮은 뒤 뒤집어 앞표지로 돌리는 책 -->
+            <div class="flip" id="flip" aria-hidden="true">
+              <div class="flip-face cloth" id="flip-front"></div>
+              <div class="flip-face cloth cloth-back" id="flip-back">
+                <div class="cover-frame">
+                  <p class="cover-top">RIGHT GUARD</p>
+                  <div class="cover-mid">
+                    <p class="cover-sub">Right Turn, Right Time</p>
+                    <p class="back-line">보행자 보호 중심의 교통안전 체계 제안</p>
+                  </div>
+                  <img class="back-emblem" src="ku-emblem.webp" alt="" width="164" height="220">
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+        <button class="open-hit" id="open-hit" type="button" aria-label="Right Guard 책 펼치기"></button>
       </div>
     </div>
 
@@ -133,6 +149,23 @@
         <figure class="sheet sheet-shot">
           <div class="shot"><img src="assets/shots/compare.webp" alt="장치 없음과 Right Guard 설치를 나란히 비교하는 화면" width="960" height="600" loading="lazy"></div>
           <figcaption>장치 있을 때 vs 없을 때</figcaption>
+        </figure>
+      </div>
+    </li>
+    <li class="chapter" data-label="차세대통신학과">
+      <div class="side" data-side="l">
+        <div class="sheet sheet-card">
+          <p class="chap-no">학과 소개</p>
+          <h2 class="chap-title">고려대학교<br>차세대통신학과</h2>
+          <p class="chips"><span>Next Generation Telecommunication</span></p>
+          <p class="chap-desc">Right Guard는 고려대학교 차세대통신학과 학생들이 <em class="hl-gold">KU CreativeX 창의연구 프로젝트(CRP)</em>로 만들었어요. 학과 소개와 교육과정, 새 소식은 <em class="hl-teal">학과 공식 사이트</em>에서 볼 수 있어요.</p>
+          <a class="go" href="http://ce.korea.ac.kr/main/main.html#HOME" target="_blank" rel="noopener noreferrer">학과 사이트 가기<span class="sr-only"> (새 탭)</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="side" data-side="r">
+        <figure class="sheet sheet-shot">
+          <div class="shot shot-photo"><img src="ku_image.webp" alt="고려대학교 본관" width="2400" height="1687" loading="lazy"></div>
+          <figcaption>고려대학교 본관</figcaption>
         </figure>
       </div>
     </li>
