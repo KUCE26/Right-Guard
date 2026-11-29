@@ -60,6 +60,10 @@
   --ph: min(calc(var(--pw) * 1.32), calc(100svh - 132px));
   --lie-y: min(21svh, 190px);
   --thick: calc(var(--pw) * .07);
+  /* 책 모서리 면: 양쪽 끝은 표지 판, 가운데는 종이 묶음 */
+  --edge-x: linear-gradient(90deg, var(--cloth) 0 4px, var(--clear) 4px calc(100% - 4px), var(--cloth) calc(100% - 4px)), repeating-linear-gradient(90deg, var(--paper-edge-a) 0 1px, var(--paper-edge-b) 1px 2px);
+  --edge-y: linear-gradient(180deg, var(--cloth) 0 4px, var(--clear) 4px calc(100% - 4px), var(--cloth) calc(100% - 4px)), repeating-linear-gradient(180deg, var(--paper-edge-a) 0 1px, var(--paper-edge-b) 1px 2px);
+  --spine: linear-gradient(135deg, var(--cloth), var(--cloth-deep));
 }
 
 * { box-sizing: border-box; }
@@ -377,13 +381,23 @@ html:not(.js) .room { display: none; }
   width: calc(var(--pw) + 10px);
   height: calc(var(--ph) + 20px);
   transform-style: preserve-3d;
-  transform: perspective(2400px) translateX(-100%) rotateY(-180deg);
+  /* 두께의 가운데를 축으로 돌아야 앞·뒤표지가 제자리(z=0)에 온다 */
+  transform-origin: 50% 50% calc(var(--thick) * -.5);
+  transform: translateX(-100%) rotateY(-180deg);
   transition: transform .9s var(--hinge);
 }
 .flip-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.flip .cloth-back { transform: rotateY(180deg); }
+.flip .cloth-back { transform: translateZ(calc(var(--thick) * -1)) rotateY(180deg); }
+/* 뒤집을 때 보이는 두께: 왼쪽 = 책등, 나머지 = 종이 단면 */
+.edge { position: absolute; }
+.edge-l, .edge-r { top: 0; width: var(--thick); height: 100%; background: var(--edge-x); }
+.edge-t, .edge-b { left: 0; width: 100%; height: var(--thick); background: var(--edge-y); }
+.edge-l { right: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg); background: var(--spine); }
+.edge-r { left: 100%; transform-origin: 0 50%; transform: rotateY(90deg); }
+.edge-t { bottom: 100%; transform-origin: 50% 100%; transform: rotateX(90deg); }
+.edge-b { top: 100%; transform-origin: 50% 0; transform: rotateX(-90deg); }
 .tome.is-flipping .flip { display: block; }
-.tome[data-phase="flip"] .flip { transform: perspective(2400px) translateX(0) rotateY(0deg); }
+.tome[data-phase="flip"] .flip { transform: translateX(0) rotateY(0deg); }
 .tome.is-ending .board,
 .tome.is-ending .page-r,
 .tome.is-ending .gutter,
@@ -559,9 +573,11 @@ html:not(.js) .room { display: none; }
   .board, .cover, .flip { left: -10px; top: var(--ph); width: calc(var(--pw) + 20px); height: calc(var(--ph) + 10px); border-radius: 2px 2px 7px 7px; }
   .open-hit { width: calc(var(--pw) + 40px); }
   .tail { left: -10px; top: calc(var(--ph) * 2 + 10px); width: calc(var(--pw) + 20px); }
-  .flip { transform: perspective(2400px) translateY(-100%) rotateX(180deg); }
-  .tome[data-phase="flip"] .flip { transform: perspective(2400px) translateY(0) rotateX(0deg); }
-  .flip .cloth-back { transform: rotateX(180deg); }
+  .flip { transform: translateY(-100%) rotateX(180deg); }
+  .tome[data-phase="flip"] .flip { transform: translateY(0) rotateX(0deg); }
+  .flip .cloth-back { transform: translateZ(calc(var(--thick) * -1)) rotateX(180deg); }
+  .edge-l { background: var(--edge-x); }
+  .edge-t { background: var(--spine); }
   .cloth { border-radius: 2px 2px 7px 7px; background-image: linear-gradient(180deg, var(--cloth-edge), var(--clear) 14px), linear-gradient(135deg, var(--cloth), var(--cloth-deep)); }
   .cloth-back { border-radius: 7px 7px 2px 2px; background-image: linear-gradient(0deg, var(--cloth-edge), var(--clear) 14px), linear-gradient(135deg, var(--cloth), var(--cloth-deep)); }
   .cover { transform-origin: 50% 0; transform: perspective(2400px) rotateX(0deg); }
