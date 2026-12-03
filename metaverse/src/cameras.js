@@ -19,7 +19,8 @@ const SHOTS = {
     const a = 2.0 + t * 0.18;
     return { pos: [RG.pole.x + Math.cos(a) * 9, 4.4, RG.pole.z + Math.sin(a) * 9], look: [RG.pole.x + 1.6, 1.6, RG.pole.z - 2.2] };
   },
-  corner: () => ({ pos: [-3, 15, 31], look: [10, 0.5, 5] }),
+  // 세로로 긴 화면(휴대폰 세로)에서는 장치·횡단보도·보행자가 오는 보도가 한 화면에 들어오게 조금 더 뒤·위에서
+  corner: (t, aspect) => (aspect < 0.8 ? { pos: [3, 21, 31], look: [10.5, 0.5, 1.5] } : { pos: [-3, 15, 31], look: [10, 0.5, 5] }),
   cornerLow: () => ({ pos: [3, 7.5, 27], look: [11, 1.0, 5] }),
   crossing: () => ({ pos: [16.5, 7.0, 12.8], look: [9.6, 1.0, 3.8] }),
   top: () => ({ pos: [5, 66, 30], look: [5, 0, 4] }),
@@ -94,7 +95,7 @@ export class CameraRig {
       return;
     }
     if (this.mode === 'cine') {
-      const s = this.custom ? this.custom(this.shotT) : SHOTS[this.shot](this.shotT);
+      const s = this.custom ? this.custom(this.shotT) : SHOTS[this.shot](this.shotT, this.cam.aspect);
       wantPos = new THREE.Vector3(...s.pos);
       wantLook = new THREE.Vector3(...s.look);
       fov = s.fov || 55;
@@ -144,6 +145,12 @@ export class CameraRig {
   }
 
   _fov(f, dt) {
+    // 세로로 긴 화면(휴대폰 세로): 좌우가 너무 좁아지지 않게 화각을 넓힘 (가로 화면은 그대로)
+    const a = this.cam.aspect;
+    if (a < 1) {
+      const wide = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(f / 2)) / Math.max(a, 0.2)));
+      f = Math.min(wide, f + 20);
+    }
     const nf = this.cam.fov + (f - this.cam.fov) * (1 - Math.exp(-4 * dt));
     if (Math.abs(nf - this.cam.fov) > 0.01) {
       this.cam.fov = nf;

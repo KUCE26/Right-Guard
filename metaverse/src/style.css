@@ -271,12 +271,83 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .modal .tbl { overflow-x: auto; }
 .modal .close { float: right; }
 
-/* ── 터치 조작 */
-.touch { position: absolute; bottom: 220px; left: 16px; right: 16px; display: none; justify-content: space-between; pointer-events: none; }
-.touch .pad { display: flex; gap: 10px; pointer-events: auto; }
-.touch button { width: 64px; height: 64px; border-radius: 16px; border: 1px solid var(--line); background: rgba(22,12,15,.7); color: var(--ink); font-size: 22px; touch-action: none; user-select: none; -webkit-user-select: none; }
-.touch button:active { background: rgba(145,0,35,.7); }
-.is-touch .drive-on .touch { display: flex; }
+/* ── 터치 조작 (휴대폰·태블릿의 직접 운전): 왼쪽 조이스틱 · 오른쪽 페달 */
+.touch-only { display: none !important; }
+.is-touch .touch-only:not([hidden]) { display: inline-flex !important; }
+.is-touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.is-touch button { touch-action: manipulation; }
+.touch {
+  position: absolute; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; align-items: flex-end;
+  padding: 0 max(14px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 18px) max(14px, env(safe-area-inset-left, 0px));
+  pointer-events: none; z-index: 4;
+}
+.is-touch.drive-on .touch { display: flex; }
+.touch button, .stick { touch-action: none !important; user-select: none; -webkit-user-select: none; }
+.t-left, .t-right { display: flex; flex-direction: column; gap: 10px; }
+.t-left { align-items: flex-start; }
+.t-right { align-items: flex-end; }
+.t-left > *, .t-right > * { pointer-events: auto; }
+.stick { width: 148px; height: 148px; margin: -10px; display: grid; place-items: center; } /* 보이는 원보다 넉넉한 터치 영역 */
+.stick-base {
+  position: relative; width: 128px; height: 128px; border-radius: 50%; box-sizing: border-box;
+  background: radial-gradient(circle, rgba(60,34,42,.5), rgba(22,12,15,.74)); border: 1.5px solid rgba(231,222,206,.3);
+  box-shadow: 0 8px 26px rgba(0,0,0,.4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.stick-base i { position: absolute; width: 0; height: 0; border: 6px solid transparent; opacity: .6; }
+.stick-base .a-u { left: 50%; top: 9px; margin-left: -6px; border-top-width: 0; border-bottom-color: var(--ivory); }
+.stick-base .a-d { left: 50%; bottom: 9px; margin-left: -6px; border-bottom-width: 0; border-top-color: var(--ivory); }
+.stick-base .a-l { top: 50%; left: 9px; margin-top: -6px; border-left-width: 0; border-right-color: var(--ivory); }
+.stick-base .a-r { top: 50%; right: 9px; margin-top: -6px; border-right-width: 0; border-left-color: var(--ivory); }
+.stick-knob {
+  position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--crimson-hi), var(--crimson) 72%); border: 1.5px solid rgba(255,255,255,.4);
+  box-shadow: 0 6px 16px rgba(0,0,0,.5); transition: transform .12s ease-out; will-change: transform;
+}
+.stick.on .stick-knob { transition: none; }
+.stick.on .stick-base { border-color: rgba(231,222,206,.6); }
+.pedals { display: flex; gap: 10px; align-items: flex-end; }
+.pedal {
+  width: 72px; border-radius: 18px; border: 1.5px solid rgba(231,222,206,.3); color: #fff; font-weight: 700; font-size: 13px;
+  display: flex; align-items: flex-end; justify-content: center; padding: 0 0 12px; white-space: nowrap;
+  box-shadow: 0 8px 26px rgba(0,0,0,.4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.pedal.brake { height: 92px; background: rgba(132,18,16,.76); border-color: rgba(255,106,92,.6); }
+.pedal.gas { height: 132px; background: rgba(12,88,48,.76); border-color: rgba(59,227,138,.55); }
+.pedal.on { filter: brightness(1.5); transform: translateY(2px); }
+.t-quick, .t-look { display: flex; gap: 8px; }
+.t-quick button, .t-look button {
+  height: 40px; min-width: 58px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(231,222,206,.28);
+  background: var(--panel); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.t-quick button:active, .t-look button.on { background: rgba(145,0,35,.78); border-color: var(--crimson-hi); }
+.is-touch .keys { display: none; } /* 키보드 안내는 터치 화면에서 숨김 */
+/* 태블릿처럼 넓은 터치 화면: 운전 중에는 조이스틱·페달 자리의 미니맵·장치 패널을 치움 */
+.is-touch.drive-on .mapbox, .is-touch.drive-on .device { display: none; }
+.t-look { visibility: hidden; } /* 운전석 시점에서만 — 자리는 그대로 두어 조이스틱이 움직이지 않게 */
+.driver-view .t-look { visibility: visible; }
+
+/* 출발 안내 (터치 기기에서 직접 운전을 켰을 때) */
+.coach {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100% - 28px)); max-height: calc(100% - 28px);
+  box-sizing: border-box; overflow: auto; padding: 18px 18px 16px; z-index: 12; display: flex; flex-direction: column; gap: 10px; background: rgba(22,12,15,.93);
+}
+.coach h3 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: .01em; }
+.coach ol { margin: 0; padding-left: 20px; line-height: 1.6; font-size: 14px; }
+.coach ol b { font-weight: 700; }
+.coach .x { color: var(--stop-hi); }
+.coach .go { color: var(--go-hi); }
+.coach-how { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 10px; }
+.coach-how b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+.coach-tip { margin: 0; font-size: 12px; color: var(--ink-3); }
+.coach .btn { text-align: center; font-size: 16px; padding: 12px; }
+@media (orientation: landscape) { .coach-tip { display: none; } }
+
+/* 관제 모드: Right Guard 스위치 줄 · 휴대폰용 짧은 이름 */
+.rg-row { display: flex; align-items: center; gap: 10px; }
+.rg-row .toggle { flex: 1; }
+.side-more { display: none; flex: none; }
+.btn .short { display: none; }
 
 .loading { position: absolute; inset: 0; display: grid; place-items: center; background: #0d0a0b; z-index: 30; transition: opacity .6s; }
 .loading.done { opacity: 0; pointer-events: none; }
@@ -288,22 +359,36 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   .device { width: 262px; }
   .mapbox, .mapbox canvas { width: 150px; height: 150px; }
 }
-@media (max-width: 860px) {
-  .top { grid-template-columns: 1fr auto; }
-  .verdict { grid-column: 1 / -1; grid-row: 2; justify-self: center; min-width: 0; width: 100%; max-width: 420px; padding: 8px 12px 8px 8px; }
-  .verdict canvas { width: 72px; height: 36px; }
-  .verdict strong { font-size: 24px; }
+/* 휴대폰 (세로, 그리고 손가락으로 쓰는 낮은 가로 화면) */
+@media (max-width: 860px), (max-height: 540px) and (pointer: coarse) {
+  html, body { overscroll-behavior: none; }
+  .top {
+    grid-template-columns: 1fr auto; gap: 8px;
+    padding: calc(env(safe-area-inset-top, 0px) + 10px) max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+  }
+  .brand { gap: 8px; }
+  .brand img { width: 36px; height: 41px; }
+  .brand .wm b { font-size: 17px; white-space: nowrap; }
   .brand .wm span { display: none; }
-  .views { display: none; }
-  .modes button span { display: none; }
-  .modes button { padding: 8px 10px; }
-  .sidebar { top: 128px; bottom: auto; left: 16px; right: 16px; width: auto; max-height: calc(100% - 330px); padding: 10px 12px; gap: 8px; }
-  .sidebar .more { display: none; }
-  .tune { top: 128px; left: 16px; right: 16px; width: auto; max-height: calc(100% - 330px); padding: 10px 12px; }
+  .right-top { display: contents; }
+  .modes { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; }
+  .modes button { flex-direction: column; gap: 2px; padding: 6px 6px 5px; font-size: 10.5px; min-width: 50px; }
+  .verdict { grid-column: 1 / -1; grid-row: 2; justify-self: center; box-sizing: border-box; min-width: 0; width: 100%; max-width: 420px; padding: 7px 12px 7px 8px; gap: 11px; }
+  .verdict canvas { width: 72px; height: 36px; }
+  .verdict strong { font-size: 23px; }
+  .verdict small { font-size: 12px; margin-top: 2px; }
+  .views { grid-column: 1 / -1; grid-row: 3; justify-self: start; max-width: 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .views::-webkit-scrollbar { display: none; }
+  .views .chip-btn { flex: none; padding: 7px 12px; }
+  .sidebar { top: 176px; bottom: auto; left: 12px; right: 12px; width: auto; max-height: calc(100% - 330px); padding: 10px 12px; gap: 8px; }
   .sidebar h3 { font-size: 15px; }
-  .bottom { grid-template-columns: 1fr; gap: 10px; }
+  .sidebar .sub { display: none; }
+  .sidebar:not(.open) .more { display: none; } /* 나머지는 '더보기'를 눌렀을 때만 */
+  .side-more { display: inline-flex; }
+  .tune { top: 176px; left: 12px; right: 12px; width: auto; max-height: calc(100% - 192px); padding: 10px 12px; }
+  .bottom { grid-template-columns: 1fr; gap: 10px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
   .mapbox { display: none; }
-  .caption { grid-column: 1; grid-row: 1; }
+  .caption { grid-column: 1; grid-row: 1; padding: 12px 14px; box-sizing: border-box; }
   .caption h2 { font-size: 19px; }
   .caption p { font-size: 13px; }
   .device { width: 100%; max-width: 380px; grid-column: 1; grid-row: 2; justify-self: end; }
@@ -311,14 +396,89 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   .device.min .body { display: none; }
   .drivehud { grid-column: 1; grid-row: 1; }
   .mission { display: none; }
+  .flash { padding: 14px 18px; }
+  .flash b { font-size: 30px; }
+  .flash span { font-size: 13.5px; line-height: 1.45; }
   .flow { grid-template-columns: 1fr; }
   .arrow { flex-direction: row; min-width: 0; justify-content: center; }
   .arrow svg { transform: rotate(90deg); width: 30px; }
+
+  /* 손가락으로 쓰는 화면: USB 장치 패널은 빼고, 관제 버튼은 엄지가 닿는 아래쪽에 */
+  .is-touch .device { display: none; }
+  .is-touch .sidebar {
+    top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+    max-height: min(66%, calc(100% - 200px)); padding: 10px; gap: 10px;
+  }
+  .is-touch .sidebar h3 { display: none; }
+  .is-touch .side-more { padding: 8px 14px; }
+  .is-touch .sidebar .btn-row { grid-template-columns: 1.3fr 1fr 1fr; }
+  .is-touch .sidebar .btn-row .btn { text-align: center; padding: 13px 4px; font-size: 13.5px; white-space: nowrap; }
+  .is-touch .sidebar .btn-row .btn.wide { grid-column: auto; }
+  .is-touch .sidebar.open .btn-row #openTune { grid-column: 1 / -1; }
+  .is-touch .sidebar .btn-row .btn small, .is-touch .btn .full { display: none; }
+  .is-touch .btn .short { display: inline; }
+  .is-touch .sidebar .rg-row { padding: 0 2px 0 4px; }
+  .is-touch .sidebar .toggle { font-size: 13.5px; min-height: 30px; }
+  .is-touch .sidebar .seg button { padding: 9px 4px; font-size: 13px; }
+  .is-touch.drive-on .tune { max-height: calc(100% - 430px); }
+  /* 속도·점수: 조이스틱과 페달 사이에 작게 */
+  .is-touch .drivehud { flex-direction: column; align-items: center; flex-wrap: nowrap; gap: 6px; margin-bottom: 6px; pointer-events: none; transform: translateX(-6px); }
+  .is-touch .speedo { padding: 6px 9px; min-width: 0; border-radius: 12px; }
+  .is-touch .speedo b { font-size: 28px; }
+  .is-touch .speedo span { font-size: 10px; }
+  .is-touch .score { padding: 5px 7px; gap: 0 7px; font-size: 11px; border-radius: 12px; text-align: center; }
+  .pedal { width: 66px; }
+  .is-touch .score b { font-size: 17px; }
 }
 @media (max-width: 520px) {
   .device { width: auto; justify-self: stretch; }
-  .brand img { width: 36px; height: 40px; }
-  .brand .wm b { font-size: 18px; }
+}
+@media (max-width: 380px) {
+  .brand img { width: 32px; height: 36px; }
+  .brand .wm b { font-size: 15px; }
+  .stick { width: 136px; height: 136px; }
+  .stick-base { width: 116px; height: 116px; }
+  .pedal { width: 60px; font-size: 12px; }
+  .is-touch .sidebar .btn-row .btn { font-size: 12.5px; }
+}
+/* 휴대폰 가로: 위쪽은 한 줄로, 아래쪽 버튼은 낮게 */
+@media (max-height: 540px) and (min-width: 600px) and (pointer: coarse) {
+  .top { grid-template-columns: auto 1fr auto; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+  .modes { grid-column: 3; }
+  .verdict { grid-column: 2; grid-row: 1; max-width: 330px; padding: 5px 12px 5px 6px; }
+  .verdict canvas { width: 60px; height: 30px; }
+  .verdict strong { font-size: 20px; }
+  .verdict small { font-size: 11.5px; margin-top: 1px; }
+  .views { grid-row: 2; justify-self: end; }
+  .views .chip-btn { padding: 6px 11px; }
+  .tune { top: 62px; right: auto; width: 320px; max-height: calc(100% - 74px); }
+  .is-touch.drive-on .tune { max-height: calc(100% - 74px); }
+  .caption { width: min(600px, 100%); padding: 9px 14px 10px; }
+  .caption .steps { margin-bottom: 6px; }
+  .caption h2 { font-size: 17px; }
+  .caption p { font-size: 12.5px; line-height: 1.45; margin-top: 3px; }
+  .titlecard { top: 45%; }
+  .titlecard img { width: 46px; }
+  .titlecard h1 { font-size: 38px; margin-top: 4px; }
+  .titlecard p { margin-top: 5px; font-size: 12px; }
+  .titlecard p.place { margin-top: 3px; font-size: 11.5px; }
+  .flash { top: 46%; }
+  .is-touch .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; left: 50%; right: auto; transform: translateX(-50%); width: min(660px, calc(100% - 24px)); box-sizing: border-box; max-height: calc(100% - 110px); padding: 8px 10px; }
+  .is-touch .sidebar .btn-row { flex: 1 1 320px; }
+  .is-touch .sidebar .btn-row .btn { padding: 11px 4px; }
+  .is-touch .sidebar .rg-row { flex: 0 0 auto; }
+  .is-touch .sidebar.open .more { flex: 1 1 44%; min-width: 220px; }
+  .is-touch .sidebar.open .divider.more { display: none; }
+  /* 속도·점수는 차를 가리지 않게 조이스틱 옆으로 */
+  .is-touch .drivehud { flex-direction: row; align-items: stretch; justify-self: start; margin: 0 0 6px 150px; transform: none; }
+  .pedal { width: 72px; }
+  .coach { width: min(560px, calc(100% - 28px)); padding: 14px 18px; gap: 8px; }
+  .coach ol { font-size: 13.5px; line-height: 1.5; }
+  .coach .btn { padding: 10px; }
+  .stick { width: 140px; height: 140px; }
+  .stick-base { width: 120px; height: 120px; }
+  .pedal.brake { height: 84px; }
+  .pedal.gas { height: 118px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .verdict.stop { animation: none; }

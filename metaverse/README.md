@@ -23,6 +23,7 @@ npm run build:compare   # compare.html 을 다시 만듦 (Python 3)
 | `src/` | 메타버스 코드 (three.js). `main.js` 시작점, `world.js` 보문역 사거리, `vehicles.js`·`pedestrians.js` 차·사람, `rightguard.js` 장치 판단, `compare.js` 효과 비교 모드 |
 | `src/real/` | 실사 표현: 하늘·환경광, 후처리, 건물·도로 질감, 가로수, 신호등·가로등·전신주, 차량·보행자 모델 |
 | `src/body.html`, `src/style.css` | 화면(버튼·패널) 구성 |
+| `src/touch.js` | 휴대폰·태블릿용 터치 조작 (조이스틱·페달·단축 버튼, 출발 안내) |
 | `assets/` | 고려대학교 엠블럼·차세대통신학과 이미지 (data URI) |
 | `compare/` | 효과 비교 페이지 원본과 미리 돌려 둔 결과(`ref.json`) |
 | `firmware/` | ESP32 + LED 장치를 메타버스와 잇는 코드 (USB 시리얼). `RightGuard_LED_Unit/`·`RightGuard_Sensor_Unit/` 은 실제 장치에 올리는 완성본 (파일 하나씩, 라이브러리 외 별도 파일 없음) |

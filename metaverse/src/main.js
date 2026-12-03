@@ -19,6 +19,7 @@ import { parseCompareHash, setupCompare } from './compare.js';
 import { createEnvironment, SUN_OFF } from './real/atmosphere.js';
 import { createPost } from './real/post.js';
 import { createCockpit } from './real/cockpit.js';
+import { setupTouch, isTouchDevice, isPhoneSize } from './touch.js';
 
 const $ = (id) => document.getElementById(id);
 performance.mark('modulesLoaded');
@@ -90,7 +91,8 @@ async function boot() {
   performance.measure('rg+traffic+player+twin', 'b1');
   const rig = new CameraRig(camera, canvas);
   const isCmp = !!parseCompareHash(location.hash);
-  const startLevel = qParam != null && /^[012]$/.test(qParam) ? +qParam : isCmp ? 1 : 2;
+  const onPhone = isTouchDevice() && isPhoneSize();
+  const startLevel = qParam != null && /^[012]$/.test(qParam) ? +qParam : isCmp || onPhone ? 1 : 2;
   const post = createPost(renderer, scene, camera, { level: startLevel });
   // 운전석 시점의 실내 (핸들·계기판·필러·거울)
   const cockpit = createCockpit();
@@ -301,6 +303,8 @@ async function boot() {
     app.followNpc = null;
     ui.setMode(mode);
     for (const b of document.querySelectorAll('[data-view], [data-tune]')) b.hidden = mode === 'story';
+    for (const b of document.querySelectorAll('[data-drive]')) b.hidden = mode !== 'drive';
+    touchUI.onMode(mode);
     if (mode === 'story') setTune(false);
     else ui.el.sidebar.hidden = mode !== 'sandbox' || !tune.hidden;
     applySettings(mode === 'story' ? DEFAULTS : app.settings);
@@ -319,6 +323,10 @@ async function boot() {
       if (signals.frozen) signals.set('NS_G', 2);
       app.resetWorld('full');
       rig.setShot('corner', { k: 2 });
+      if (touchUI.touch && !app.sandboxHinted) {
+        app.sandboxHinted = true;
+        ui.flash('info', '관제 모드', '아래 버튼으로 보행자를 보내 보세요 · 화면을 끌면 시점이 돌아가요', 3.2);
+      }
     }
   };
   app.setMode = setMode;
@@ -411,8 +419,12 @@ async function boot() {
   $('hudRestore').onclick = () => $('app').classList.remove('hud-hidden');
   const toggleFullscreen = () => {
     try {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else document.documentElement.requestFullscreen().catch(() => {});
+      const d = document, el = d.documentElement;
+      if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else {
+        const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+        if (r && r.catch) r.catch(() => {});
+      }
     } catch (e) { /* 지원 안 함 */ }
   };
 
@@ -492,24 +504,14 @@ async function boot() {
     player.keys[e.code] = false;
     if ((e.code === 'KeyQ' && cockpit.look < 0) || (e.code === 'KeyE' && cockpit.look > 0)) cockpit.look = 0;
   });
-  window.addEventListener('blur', () => { player.keys = {}; cockpit.look = 0; });
-  const isTouch = 'ontouchstart' in window || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
-  if (isTouch) $('app').classList.add('is-touch');
-  for (const b of document.querySelectorAll('#touch button')) {
-    const k = b.dataset.k;
-    const on = (e) => { e.preventDefault(); player.keys[k] = true; };
-    const off = (e) => { e.preventDefault(); player.keys[k] = false; };
-    b.addEventListener('pointerdown', on);
-    b.addEventListener('pointerup', off);
-    b.addEventListener('pointerleave', off);
-    b.addEventListener('pointercancel', off);
-  }
-
   const restartDrive = () => {
     player.reset();
     clearAroundPlayer();
     rig.setFollow(player, rig.followKind === 'driver' ? 'driver' : 'chase', { snap: true });
   };
+  // 터치 조작 (조이스틱·페달·단축 버튼) — 휴대폰·태블릿
+  const touchUI = setupTouch(app, { player, rig, cockpit, restartDrive, cycleLedSpot, toggleFullscreen });
+  window.addEventListener('blur', () => { player.keys = {}; cockpit.look = 0; touchUI.releaseAll(); });
 
   // ── 크기
   const resize = () => {
@@ -625,6 +627,8 @@ async function boot() {
     sun.position.copy(look).add(SUN_OFF);
     sun.target.position.copy(look);
     ui.updateVerdict(rg, link);
+    const dv = app.mode === 'drive' && rig.mode === 'follow' && rig.followKind === 'driver';
+    if (dv !== app._driverView) { app._driverView = dv; $('app').classList.toggle('driver-view', dv); }
     ui.updateDevice(link, rg);
     ui.updateSignals(signals, app.simT);
     const cmp = app.mode === 'compare';

@@ -18,6 +18,9 @@ export class PlayerCar {
     this.wid = 1.82;
     this.circles = [{ x: 0, z: 0, r: 0.96 }, { x: 0, z: 0, r: 0.96 }];
     this.keys = {};
+    // 터치 조작 (touch.js): 조이스틱 x(오른쪽 +)·y(앞 +) −1…1, 페달 gas·brake
+    this.pad = { x: 0, y: 0, gas: false, brake: false, revArmed: true };
+    this.hold = false; // 출발 안내를 읽는 동안 제자리에서 기다림
     this.active = false;
     this.stats = { ok: 0, bad: 0 };
     this.events = [];
@@ -74,23 +77,48 @@ export class PlayerCar {
 
   update(dt, ctx) {
     if (!this.active) return;
-    const k = this.keys;
+    if (this.hold) return;
+    const k = this.keys, pad = this.pad;
     const up = k.ArrowUp || k.KeyW, down = k.ArrowDown || k.KeyS;
     const left = k.ArrowLeft || k.KeyA, right = k.ArrowRight || k.KeyD;
     const hand = k.Space;
     const vmax = 14;
-    if (up) this.v += (this.v < 0 ? 9 : 4.2 * (1 - Math.max(0, this.v) / vmax)) * dt;
-    if (down) {
-      if (this.v > 0.3) this.v -= 9 * dt;
-      else this.v = Math.max(-4, this.v - 3 * dt);
+    // 가속·감속 세기 0…1. 키보드는 늘 1, 조이스틱은 민 만큼.
+    // reverse: 멈춘 뒤 뒤로 가도 되는가 (키보드 S·조이스틱을 다시 당겼을 때). 브레이크 페달은 멈추기만 함
+    let gas = up ? 1 : 0, brake = down ? 1 : 0, reverse = down ? 1 : 0;
+    const DZ = 0.28;
+    if (pad.gas || pad.brake) {
+      // 페달이 조이스틱 위아래보다 우선
+      if (pad.brake) brake = 1;
+      else gas = 1;
+    } else if (pad.y > DZ) {
+      gas = Math.max(gas, (pad.y - DZ) / (1 - DZ));
+    } else if (pad.y < -DZ) {
+      const b = (-pad.y - DZ) / (1 - DZ);
+      brake = Math.max(brake, b);
+      if (pad.revArmed) reverse = Math.max(reverse, b);
     }
-    if (!up && !down) {
+    // 조이스틱 후진: 멈춘 채로 한 번 놓았다가 다시 당겨야 함 (정지선에서 계속 당기고 있어도 뒤로 밀리지 않게)
+    if (this.v > 0.6) pad.revArmed = false;
+    else if (Math.abs(this.v) < 0.3 && pad.y > -DZ) pad.revArmed = true;
+    if (gas > 0) {
+      if (this.v < 0) this.v += 9 * gas * dt;
+      else this.v += Math.max(0, 4.2 * (gas - Math.max(0, this.v) / vmax)) * dt; // 살짝 밀면 그만큼만 빨라짐
+    }
+    if (brake > 0) {
+      if (this.v > 0.3) this.v -= 9 * brake * dt;
+      else if (reverse > 0) this.v = Math.max(-4, this.v - 3 * reverse * dt);
+      else this.v = this.v > 0 ? Math.max(0, this.v - 9 * brake * dt) : Math.min(0, this.v + 9 * brake * dt);
+    }
+    if ((gas === 0 && brake === 0) || (gas > 0 && gas < 1 && this.v > gas * vmax)) {
       this.v *= 1 - 0.55 * dt;
-      if (Math.abs(this.v) < 0.08) this.v = 0;
+      if (gas === 0 && Math.abs(this.v) < 0.08) this.v = 0;
     }
     if (hand) this.v *= 1 - 5 * dt;
     const steerMax = 0.6 * (1 - Math.min(0.55, Math.abs(this.v) / 26));
-    const target = (left ? 1 : 0) - (right ? 1 : 0);
+    let target = (left ? 1 : 0) - (right ? 1 : 0);
+    const ax = Math.abs(pad.x);
+    if (ax > 0.1) target = clamp(target - Math.sign(pad.x) * ((ax - 0.1) / 0.9) ** 1.35, -1, 1);
     this.steer += (target * steerMax - this.steer) * Math.min(1, dt * 6);
     const px = this.x, pz = this.z, pyaw = this.yaw;
     this.yaw += (this.v / 2.7) * Math.tan(this.steer) * dt;
