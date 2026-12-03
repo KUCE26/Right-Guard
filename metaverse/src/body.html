@@ -31,7 +31,9 @@
         <button class="chip-btn" id="btnTune" data-tune aria-expanded="false" aria-controls="tune">조절</button>
         <button class="chip-btn" id="btnNight" aria-pressed="false">야간</button>
         <button class="chip-btn" id="btnQuality" title="그래픽 품질 (느리면 낮추세요)">고화질</button>
+        <button class="chip-btn touch-only" id="btnLed" data-drive hidden>LED 위치</button>
         <button class="chip-btn" id="btnHud" title="H">화면 정리</button>
+        <button class="chip-btn" id="btnFull" hidden>전체 화면</button>
       </div>
     </div>
   </header>
@@ -42,12 +44,15 @@
     <div class="btn-row">
       <button class="btn primary wide" id="sendPed">보행자 보내기<small>공사장 앞 보행로에서 횡단보도로 · P</small></button>
       <button class="btn" id="sendKid">아이 뛰어오기<small>K</small></button>
-      <button class="btn" id="sendNorth">건너편에서 건너기<small>멀리서 접근</small></button>
-      <button class="btn wide" id="openTune">센서·보행자 조절<small>감지 거리 · 설치 높이 · 걷는 속도 · 키</small></button>
+      <button class="btn" id="sendNorth"><span class="full">건너편에서 건너기</span><span class="short">건너편에서</span><small>멀리서 접근</small></button>
+      <button class="btn wide more" id="openTune">센서·보행자 조절<small>감지 거리 · 설치 높이 · 걷는 속도 · 키</small></button>
     </div>
     <div class="divider more"></div>
-    <label class="toggle rg">Right Guard 작동 <input type="checkbox" id="tRG" checked></label>
-    <div>
+    <div class="rg-row">
+      <label class="toggle rg">Right Guard 작동 <input type="checkbox" id="tRG" checked></label>
+      <button class="chip-btn side-more" id="sideMore" aria-expanded="false" aria-controls="sidebar">더보기</button>
+    </div>
+    <div class="more">
       <div class="label" style="margin-bottom:6px">LED 위치 · 운전석에서 비교 (L)</div>
       <div class="seg" id="segLed"><button data-v="corner" aria-pressed="true">지금</button><button data-v="low">낮춤</button><button data-v="far">건너편 끝</button></div>
     </div>
@@ -149,10 +154,33 @@
     </section>
   </div>
 
-  <div class="touch hud" id="touch" aria-hidden="true">
-    <div class="pad"><button data-k="KeyA">◀</button><button data-k="KeyD">▶</button></div>
-    <div class="pad"><button data-k="KeyS">▼</button><button data-k="KeyW">▲</button></div>
+  <div class="touch hud" id="touch">
+    <div class="t-left">
+      <div class="t-look" id="tLook"><button data-look="-1" aria-label="왼쪽 보기">◀ 왼쪽</button><button data-look="1" aria-label="오른쪽 보기">오른쪽 ▶</button></div>
+      <div class="stick" id="stick" role="group" aria-label="조이스틱: 위로 가속, 좌우로 핸들, 아래로 감속">
+        <div class="stick-base" id="stickBase"><i class="a-u"></i><i class="a-r"></i><i class="a-d"></i><i class="a-l"></i><b class="stick-knob" id="stickKnob"></b></div>
+      </div>
+    </div>
+    <div class="t-right">
+      <div class="t-quick"><button id="tView">시점</button><button id="tRestart">다시</button></div>
+      <div class="pedals"><button class="pedal brake" id="pedBrake">브레이크</button><button class="pedal gas" id="pedGas">가속</button></div>
+    </div>
   </div>
+
+  <section class="coach panel" id="coach" hidden aria-labelledby="coachTitle">
+    <h3 id="coachTitle">미션 · 안전하게 우회전</h3>
+    <ol>
+      <li>사거리에서 <b>오른쪽(고려대 방향)</b>으로 우회전하세요.</li>
+      <li>차량 신호가 빨강이면 <b>정지선에서 먼저 멈춰요.</b></li>
+      <li>모퉁이 LED가 <b class="x">✕</b>면 횡단보도 앞에서 기다리고, <b class="go">→</b>로 바뀌면 출발!</li>
+    </ol>
+    <div class="coach-how">
+      <span><b>왼쪽 조이스틱</b> 위로 가속 · 좌우로 핸들 · 아래로 감속</span>
+      <span><b>오른쪽 버튼</b> 브레이크 · 가속</span>
+    </div>
+    <p class="coach-tip">휴대폰을 가로로 돌리면 더 넓게 보여요.</p>
+    <button class="btn primary" id="coachGo">출발</button>
+  </section>
 
   <button class="chip-btn hud-restore" id="hudRestore">화면 표시 (H)</button>
 
