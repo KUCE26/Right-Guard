@@ -1,0 +1,100 @@
+/* Right Guard 사이트 전용 스타일 (공통 양식은 dash.css v3.1.0 — 그 파일은 고치지 않아요).
+   색은 dash.css 토큰과 아래 :root 토큰으로만 써요.
+   쪽 구성: 대시보드(index.html, body.rg-home) · 내용 쪽(about · compare · 두 문서, body.rg-page).
+   내용 쪽은 머리띠 → 제목 띠(.page-head) → 판 한 장(.sheet) 안에 원래 쪽의 내용이 그대로 놓여요.
+   3D 메타버스(RightGuard_Metaverse.html)는 이 파일을 쓰지 않아요. */
+:root {
+  /* 장치 표시 색: LED 의 ✕(우회전 불가) · →(우회전 가능)과 주의. about · compare 와 같은 값 */
+  --go: #3fd68a;
+  --stop: #ff6b5b;
+  --amber: #f4b942;
+  /* 글 속 링크 (Communications-Mathematics site.css 와 같은 값) */
+  --link: #a8d4ec;
+  /* 메타버스 미리보기 꼬리표 (KUCE26 첫 화면 site.css 와 같은 값) */
+  --demo-pill: rgba(14, 23, 34, .88);
+  --demo-pill-ink: #f3dfae;
+  /* 내용 쪽에서 판 위에 붙어 있는 목차 막대 */
+  --sticky: rgba(41, 54, 70, .96);
+  /* 인쇄 */
+  --print-bg: #ffffff;
+}
+
+/* ── 머리띠: 쪽마다 있는 옛 a { color } 규칙이 메뉴 글자색을 바꾸지 않게 ── */
+.top-nav a { color: var(--nav-ink); }
+.top-nav a:hover, .top-nav a[aria-current="page"] { color: var(--ink); }
+
+/* ── 큰 제목: 좁은 화면에서는 영문 꼬리를 통째로 다음 줄로 ── */
+.hero-title .en { display: inline-block; }
+
+/* ── 대시보드 (index.html) ── */
+.gold-card .team { font-size: 11px; line-height: 1.6; color: var(--ink-3); }
+.gold-card .team b { font-weight: 600; color: var(--ink); }
+.gold-card .dept { align-self: flex-start; }
+.pcard .tk { width: 24px; height: 24px; border: 1.5px solid var(--icon); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 12px; font-weight: 700; line-height: 1; color: var(--gold-hi); }
+.pcard .tt { margin-top: 6px; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn-link.ghost { background: transparent; color: var(--ink-2); }
+.btn-link.ghost:hover { color: var(--ink); border-color: var(--line-3); }
+
+/* 가운데 미리보기: 쪽 화면 그림 · 메타버스 · 문서 목차 */
+.view { display: flex; flex-direction: column; gap: 10px; }
+.view .cap { font-size: 11px; color: var(--ink-4); }
+.shot { position: relative; aspect-ratio: 2 / 1; border: 1px solid var(--well-line); border-radius: var(--r-s); overflow: hidden; background: var(--well-2); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.demo { position: relative; aspect-ratio: 2 / 1; border: 1px solid var(--well-line); border-radius: var(--r-s); overflow: hidden; background: var(--well-2); }
+.demo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.demo iframe { position: absolute; left: 0; top: 0; width: 200%; height: 200%; border: 0; transform: scale(.5); transform-origin: 0 0; pointer-events: none; }
+.demo-pill { position: absolute; left: 10px; top: 10px; padding: 4px 11px 4px 9px; background: var(--demo-pill); border: 1px solid var(--gold); border-radius: 999px; display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; color: var(--demo-pill-ink); }
+.demo-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-hi); }
+.demo.live .demo-pill i { animation: demo-pulse 1.6s ease-in-out infinite; }
+@keyframes demo-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .demo.live .demo-pill i { animation: none; } }
+.doc-list { display: flex; flex-direction: column; }
+.doc-list div { display: flex; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--well-2-line); font-size: 12px; }
+.doc-list div:last-child { border-bottom: 0; }
+.doc-list .n { flex: none; width: 1.6em; font-family: var(--serif); font-weight: 700; color: var(--gold-hi); }
+.doc-list .t { font-weight: 600; color: var(--ink); }
+
+/* ── 내용 쪽: 제목 띠 · 판 한 장 ── */
+.page-head { max-width: 1280px; margin: 0 auto; padding: 16px clamp(16px, 4vw, 40px) 0; }
+.page-head .crumbs { margin-bottom: 4px; }
+.page-head .hero-title { font-size: 22px; }
+.page-head .hero-lead { margin-top: 6px; font-size: 13.5px; }
+.page-head .hero-rule { margin: 10px 0 16px; }
+.sheet {
+  width: min(var(--sheet-w, 1120px), calc(100% - 2 * clamp(12px, 3vw, 40px))); margin: 0 auto 36px;
+  background: linear-gradient(170deg, var(--panel-a), var(--panel-b));
+  border: 1px solid var(--line); border-radius: var(--r-l);
+}
+.rg-compare .sheet { --sheet-w: 1360px; }
+.rg-doc .sheet { --sheet-w: 1080px; }
+/* dash.css 와 이름이 같은 옛 클래스: 원래 쪽의 모양으로 되돌려요 */
+.sheet .note { display: block; min-height: 0; }
+.rg-about section.sec { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: normal; color: inherit; }
+.rg-about .flow { flex-wrap: nowrap; }
+.rg-about .legend { line-height: inherit; }
+/* 두 문서: 문서 안의 글자 크기 · 줄 바꿈은 원래대로(dash.css 의 13px · keep-all 을 받지 않게) */
+.rg-doc .doc { color: var(--ink); font-size: 16px; line-height: 1.55; word-break: normal; overflow-wrap: normal; }
+.rg-doc .doc .brand .emblem { width: 66px; height: 66px; }
+.rg-doc .doc .legend { flex-direction: row; line-height: inherit; }
+
+/* ── 좁은 화면: 머리띠는 교표 · 이름 · 홈 단추 한 줄 + 메뉴 한 줄(옆으로 넘겨요) ── */
+@media (max-width: 640px) {
+  .dash-top-in { min-height: 0; padding: 6px 14px; gap: 2px 12px; flex-wrap: wrap; }
+  .brand img { height: 30px; }
+  .brand-sub, .top-badge { display: none; }
+  .top-btn { padding: 5px 10px; font-size: 11.5px; }
+  .top-nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; gap: 0 18px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .top-nav::-webkit-scrollbar { display: none; }
+  .page-head { padding: 12px 14px 0; }
+  .page-head .hero-title { font-size: 19px; }
+  .page-head .hero-rule { margin: 8px 0 12px; }
+  .sheet { width: 100%; border-left: 0; border-right: 0; border-radius: 0; }
+}
+
+/* ── 인쇄: 머리띠 · 제목 띠 · 판 바탕은 숨기고 원래 쪽 그대로 ── */
+@media print {
+  .dash-top, .page-head { display: none; }
+  body { background: var(--print-bg); }
+  .sheet { width: auto; margin: 0; background: none; border: 0; border-radius: 0; }
+}

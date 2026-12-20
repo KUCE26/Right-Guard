@@ -4,172 +4,135 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Right Guard · 고려대학교 차세대통신학과</title>
-  <meta name="description" content="고려대학교 차세대통신학과 CRP 공감형 Right Guard팀 웹사이트예요. 책상 위의 책을 펼쳐 프로젝트 소개, 3D 메타버스 시연, 효과 비교로 이동해요.">
-  <link rel="icon" href="ku-emblem.webp">
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="assets/book.css?v=2">
-  <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/book.js?v=2" defer></script>
+  <meta name="description" content="고려대학교 차세대통신학과 CRP 공감형 Right Guard팀 웹사이트예요. 대시보드에서 프로젝트 소개, 3D 메타버스 시연, 효과 비교, 설계 가이드와 체크리스트로 이동해요.">
+  <meta name="theme-color" content="#72081f">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/dash.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/home.js?v=3" defer></script>
 </head>
-<body>
-  <h1 class="sr-only">Right Guard — 고려대학교 차세대통신학과 CRP 공감형 프로젝트</h1>
+<body class="rg-home">
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="/">
+          <img src="assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">CRP 팀 프로젝트</span>
+      </div>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="index.html" aria-current="page">대시보드</a>
+        <a href="about.html">Right Guard란?</a>
+        <a href="RightGuard_Metaverse.html">메타버스 시연</a>
+        <a href="compare.html">효과 비교</a>
+        <a href="Right_Guard_모형데모_설계가이드.html">설계 가이드</a>
+        <a href="Right_Guard_실행일정_체크리스트.html">체크리스트</a>
+      </nav>
+      <a class="top-btn" href="/">← KUCE26 홈</a>
+    </div>
+  </header>
 
-  <div class="room">
-    <div class="wall" aria-hidden="true"></div>
-    <div class="desk" aria-hidden="true"></div>
-    <div class="lamp" aria-hidden="true"><span class="lamp-glow"></span><span class="lamp-pole"></span><span class="lamp-base"></span><span class="lamp-shade"></span></div>
+  <main class="dash-main" id="home">
+    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; 프로젝트 및 작업 &nbsp;›&nbsp; CRP 팀 프로젝트</nav>
+    <h1 class="hero-title">Right Guard&ensp;<span class="en">RIGHT TURN, RIGHT TIME</span></h1>
+    <p class="hero-lead">우회전하는 운전자에게 건너려는 보행자를 먼저 알려 주는 장치, Right Guard의 소개와 시연을 모았어요.</p>
+    <div class="hero-rule" aria-hidden="true">
+      <svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg>
+    </div>
 
-    <div class="stage">
-      <div class="tome" id="tome" data-phase="closed">
-        <div class="tome-shadow" aria-hidden="true"></div>
-        <div class="tome-tilt">
-          <div class="tome-pos" id="tome-pos">
-            <div class="board" aria-hidden="true"></div>
-            <section class="page page-r paper-r" id="page-r" aria-label="오른쪽 면">
-              <div class="page-body" id="slot-r"></div>
-            </section>
-            <div class="cover">
-              <div class="cover-front" aria-hidden="true">
-                <div class="cover-frame">
-                  <p class="cover-top">CRP 공감형 프로젝트</p>
-                  <div class="cover-mid">
-                    <img class="cover-emblem" src="ku-emblem.webp" alt="" width="164" height="220">
-                    <p class="cover-title">Right Guard</p>
-                    <p class="cover-sub">Right Turn, Right Time</p>
-                  </div>
-                  <p class="cover-foot">고려대학교 차세대통신학과</p>
-                </div>
-                <span class="ribbon"></span>
-              </div>
-              <div class="cover-inside">
-                <section class="page page-l paper-l" id="page-l" aria-label="왼쪽 면">
-                  <div class="page-body" id="slot-l"></div>
-                </section>
-              </div>
-            </div>
-            <div class="gutter" id="gutter" aria-hidden="true"></div>
-            <!-- 책상에 놓였을 때 보이는 아래쪽 모서리(종이 묶음 두께) -->
-            <div class="tail" aria-hidden="true"></div>
-            <!-- 마지막 장에서 덮은 뒤 뒤집어 앞표지로 돌리는 책 -->
-            <div class="flip" id="flip" aria-hidden="true">
-              <span class="edge edge-l"></span><span class="edge edge-r"></span><span class="edge edge-t"></span><span class="edge edge-b"></span>
-              <div class="flip-face cloth" id="flip-front"></div>
-              <div class="flip-face cloth cloth-back" id="flip-back">
-                <div class="cover-frame">
-                  <p class="cover-top">RIGHT GUARD</p>
-                  <div class="cover-mid">
-                    <p class="cover-sub">Right Turn, Right Time</p>
-                    <p class="back-line">보행자 보호 중심의 교통안전 체계 제안</p>
-                  </div>
-                  <img class="back-emblem" src="ku-emblem.webp" alt="" width="164" height="220">
-                </div>
-              </div>
-            </div>
+    <div class="cols">
+      <!-- 왼쪽: 프로젝트 · 걸어온 길 · 장치 수치 -->
+      <div class="col col-l">
+        <section class="gold-card" aria-label="프로젝트 소개">
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="gc-head">
+            <span class="gc-title">Right Guard</span>
+            <span class="gc-sub">Right Turn, Right Time</span>
           </div>
+          <p>보행자 보호 중심의 교통안전 체계 제안<br>(KU CreativeX 창의연구 프로젝트)</p>
+          <p class="team"><b>Team Right Guard</b> · 최준호 · 서무성 · 안치우 · 박주언 · 우의진</p>
+          <div class="pills"><span class="pill">CRP</span><span class="pill">레이더</span><span class="pill">LED</span><span class="pill">메타버스</span></div>
+          <a class="btn-link ghost dept" href="http://ce.korea.ac.kr/main/main.html#HOME" target="_blank" rel="noopener noreferrer">고려대학교 차세대통신학과<span class="sr"> (새 탭)</span> ↗</a>
+        </section>
+        <h2 class="sec" id="path-h">JOURNEY (걸어온 길)</h2>
+        <section class="panel log grow" aria-labelledby="path-h">
+          <i class="wire pr" aria-hidden="true"></i>
+          <ol class="timeline">
+            <li><span class="d">처음</span><span class="e">첫 프로토타입 · 초음파 센서와 바닥 LED</span></li>
+            <li><span class="d">8월</span><span class="e">ESP32 2대 · 레이더 · P10 LED로 변경</span></li>
+            <li><span class="d">9월</span><span class="e">LD2450 교체 · 노트북 없이 혼자 동작</span></li>
+            <li><span class="d">10월</span><span class="e">1초 안전 지연 · 메타버스와 효과 비교</span></li>
+          </ol>
+        </section>
+        <section class="totals" aria-label="장치 수치">
+          <i class="wire pr b" aria-hidden="true"></i>
+          <div><span class="k">감지 거리</span><span class="v">6 m</span></div>
+          <div><span class="k">LED</span><span class="v">32×16</span></div>
+          <div><span class="k">안전 지연</span><span class="v">1초</span></div>
+        </section>
+      </div>
+
+      <!-- 가운데: 고른 쪽의 미리보기 · 작동 순서 -->
+      <div class="col col-c">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first" id="featured">FEATURED: <span id="feat-title" aria-live="polite">메타버스 자동 시연 · 보문역 사거리</span></h2>
+        <section class="panel grow" aria-labelledby="featured">
+          <i class="wire pl" aria-hidden="true"></i>
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="well" id="feat-view">
+            <div class="demo"><img src="assets/shots/metaverse.webp" width="960" height="600" alt="보문역 사거리 3D 메타버스 화면"><span class="demo-pill"><i aria-hidden="true"></i>시연 화면</span></div>
+          </div>
+          <div class="panel-foot">
+            <span id="feat-tags">3D 메타버스 • 실제 LED 장치와 USB 연결</span>
+            <span class="acts" id="feat-action"><a class="btn-link ghost" href="RightGuard_Metaverse.html#drive">직접 운전</a><a class="btn-link ghost" href="RightGuard_Metaverse.html#sandbox">관제 모드</a><a class="btn-link" href="RightGuard_Metaverse.html">시연 열기 →</a></span>
+          </div>
+        </section>
+        <h2 class="sec" id="how-h">HOW IT WORKS (작동 순서)</h2>
+        <div class="pcards" role="list" aria-labelledby="how-h">
+          <i class="wire pl b" aria-hidden="true"></i>
+          <i class="wire pr b" aria-hidden="true"></i>
+          <div class="pcard" role="listitem"><span class="tk" aria-hidden="true">1</span><span class="tt">감지</span><span class="st">모퉁이 기둥의 레이더가 횡단보도와 그 앞 보행로를 봐요</span></div>
+          <div class="pcard" role="listitem"><span class="tk" aria-hidden="true">2</span><span class="tt">판단</span><span class="st">우회전해도 되는지 판단하고, 불확실하면 ✕로 기울어요</span></div>
+          <div class="pcard" role="listitem"><span class="tk" aria-hidden="true">3</span><span class="tt">표시</span><span class="st">운전자 쪽 LED에 빨간 ✕ 또는 초록 →를 띄워요</span></div>
         </div>
-        <button class="open-hit" id="open-hit" type="button" aria-label="Right Guard 책 펼치기"></button>
+      </div>
+
+      <!-- 오른쪽: 목차(누르면 가운데 · 아래가 바뀜) · 세부 -->
+      <div class="col col-r">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first tight" id="toc-h">CONTENTS (목차)</h2>
+        <p class="note">줄을 누르면 미리보기와 세부가 바뀌어요</p>
+        <div class="rows" id="toc-rows" role="group" aria-labelledby="toc-h">
+          <i class="wire pl" aria-hidden="true"></i>
+          <button class="row" type="button" data-i="0" aria-pressed="false"><span class="tx"><span class="tt">Right Guard란?</span><span class="st">프로젝트 소개 · 기기 설명</span></span><span class="no">01</span></button>
+          <button class="row" type="button" data-i="1" aria-pressed="true"><span class="tx"><span class="tt">메타버스 시연</span><span class="st">자동 시연 · 직접 운전 · 관제 모드</span></span><span class="no">02</span></button>
+          <button class="row" type="button" data-i="2" aria-pressed="false"><span class="tx"><span class="tt">효과 비교</span><span class="st">장치 있을 때 vs 없을 때</span></span><span class="no">03</span></button>
+          <button class="row" type="button" data-i="3" aria-pressed="false"><span class="tx"><span class="tt">모형 데모 설계 가이드</span><span class="st">부품 · 배선 · 통신 규칙 · 측정</span></span><span class="no">04</span></button>
+          <button class="row" type="button" data-i="4" aria-pressed="false"><span class="tx"><span class="tt">실행 일정 · 체크리스트</span><span class="st">역할별 할 일 · 진행 상황</span></span><span class="no">05</span></button>
+        </div>
+        <h2 class="sec" id="detail-head">MODES (시연 모드)</h2>
+        <section class="side grow" aria-labelledby="detail-head">
+          <i class="wire pl b" aria-hidden="true"></i>
+          <div class="kv-list" id="detail-rows">
+            <div class="kv"><div class="kv-line"><span class="k">자동 시연</span><b class="v">처음 열면 재생</b></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">직접 운전</span><b class="v">운전자 시점</b></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">관제 모드</span><b class="v">보행자 보내기 · 센서 조절</b></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">실제 장치</span><b class="v">USB로 연결</b></div><div class="kv-hair"></div></div>
+          </div>
+          <p class="side-foot"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13"><path d="M6.5.6l1.8 3.8 4.1.5-3 2.9.8 4.1-3.7-2-3.7 2 .8-4.1-3-2.9 4.1-.5z"></path></svg><span id="detail-foot">자동 시연은 항상 기본값으로 재생돼요</span></p>
+        </section>
       </div>
     </div>
-
-    <div class="dock">
-      <p class="hint" id="hint">책을 누르면 펼쳐져요</p>
-      <div class="controls" id="controls" hidden>
-        <button class="ctl" type="button" data-go="prev" aria-label="이전 장">←</button>
-        <span class="count" id="count" aria-live="polite"></span>
-        <button class="ctl" type="button" data-go="next" aria-label="다음 장">→</button>
-        <button class="ctl" type="button" data-go="close">책 덮기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 책의 각 장. 자바스크립트가 이 목록을 읽어 책 면에 넣고, 자바스크립트가 없으면 이 목록이 그대로 보인다 -->
-  <ol class="chapters" id="chapters">
-    <li class="chapter" data-label="인사말">
-      <div class="side" data-side="l">
-        <div class="sheet sheet-title">
-          <img class="emblem" src="ku-emblem.webp" alt="고려대학교 엠블럼" width="164" height="220">
-          <p class="dept">고려대학교 차세대통신학과</p>
-          <p class="dept-en">Korea University Department of<br>Next Generation Telecommunication</p>
-          <p class="motto"><b>Right Turn, Right Time:</b> 보행자 보호 중심의 교통안전 체계 제안</p>
-        </div>
-      </div>
-      <div class="side" data-side="r">
-        <div class="sheet sheet-hello">
-          <p class="kicker">RIGHT GUARD</p>
-          <h2 class="hello">안녕하세요,<br>고려대학교 차세대통신학과의<br><em>Right Guard</em> 입니다.</h2>
-          <p class="lead">CRP 공감형 Right Guard팀 웹사이트에 오신 걸 환영합니다.</p>
-          <p class="turn-hint"><span class="h-only">오른쪽</span><span class="v-only">아래</span> 면을 누르면 다음 장으로 넘어가요</p>
-        </div>
-      </div>
-    </li>
-    <li class="chapter" data-label="Right Guard란?">
-      <div class="side" data-side="l">
-        <div class="sheet sheet-card">
-          <p class="chap-no">01</p>
-          <h2 class="chap-title">Right Guard란?</h2>
-          <p class="chips"><span>프로젝트 소개</span><span>기기 설명</span></p>
-          <p class="chap-desc">우회전하는 운전자에게 <em class="hl-gold">건너려는 보행자</em>를 먼저 알려 주는 장치예요. 왜 시작했고 <em class="hl-teal">어떻게 작동하는지</em>, 지금까지 걸어온 길과 <em class="hl-red">보문역 시범 설치</em> 계획까지 담았어요.</p>
-          <a class="go" href="about.html" target="_blank" rel="noopener noreferrer">바로 가기<span class="sr-only"> — Right Guard란? (새 탭)</span> <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="side" data-side="r">
-        <figure class="sheet sheet-shot">
-          <div class="shot"><img src="assets/shots/about.webp" alt="Right Guard란? 페이지 첫 화면" width="960" height="600" loading="lazy"></div>
-          <figcaption>프로젝트 소개 페이지</figcaption>
-        </figure>
-      </div>
-    </li>
-    <li class="chapter" data-label="직접 조작 시연">
-      <div class="side" data-side="l">
-        <div class="sheet sheet-card">
-          <p class="chap-no">02</p>
-          <h2 class="chap-title">직접 조작 시연</h2>
-          <p class="chips"><span>3D 메타버스</span><span>장치 연동</span></p>
-          <p class="chap-desc">보문역 사거리 3D 메타버스의 <em class="hl-gold">관제 화면</em>이 열려요. 보행자를 보내고 센서 범위와 걸음 속도를 바꿔 가며 Right Guard의 판단을 직접 확인해요. 실제 LED 장치와 <em class="hl-teal">USB</em>로 연결할 수도 있어요.</p>
-          <a class="go" href="RightGuard_Metaverse.html#sandbox" target="_blank" rel="noopener noreferrer">바로 가기<span class="sr-only"> — 직접 조작 시연 (새 탭)</span> <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="side" data-side="r">
-        <figure class="sheet sheet-shot">
-          <div class="shot"><img src="assets/shots/metaverse.webp" alt="보문역 사거리 3D 메타버스 관제 화면" width="960" height="600" loading="lazy"></div>
-          <figcaption>3D 메타버스 관제 화면</figcaption>
-        </figure>
-      </div>
-    </li>
-    <li class="chapter" data-label="효과 비교">
-      <div class="side" data-side="l">
-        <div class="sheet sheet-card">
-          <p class="chap-no">03</p>
-          <h2 class="chap-title">효과 비교</h2>
-          <p class="chips"><span>장치 있을 때 vs 없을 때</span><span>측정 지표</span></p>
-          <p class="chap-desc">같은 보문역 사거리, 같은 사람과 차로 <em class="hl-gold">장치 없음</em>과 <em class="hl-teal">Right Guard 설치</em>를 나란히 돌려요. <em class="hl-red">일시정지 이행률</em>, 감지 성공률, 오감지율을 한눈에 비교해요.</p>
-          <a class="go" href="compare.html" target="_blank" rel="noopener noreferrer">바로 가기<span class="sr-only"> — 효과 비교 (새 탭)</span> <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="side" data-side="r">
-        <figure class="sheet sheet-shot">
-          <div class="shot"><img src="assets/shots/compare.webp" alt="장치 없음과 Right Guard 설치를 나란히 비교하는 화면" width="960" height="600" loading="lazy"></div>
-          <figcaption>장치 있을 때 vs 없을 때</figcaption>
-        </figure>
-      </div>
-    </li>
-    <li class="chapter" data-label="차세대통신학과">
-      <div class="side" data-side="l">
-        <div class="sheet sheet-card">
-          <p class="chap-no">학과 소개</p>
-          <h2 class="chap-title">고려대학교<br>차세대통신학과</h2>
-          <p class="chips"><span>Next Generation Telecommunication</span></p>
-          <p class="chap-desc">Right Guard는 고려대학교 차세대통신학과 학생들이 <em class="hl-gold">KU CreativeX 창의연구 프로젝트(CRP)</em>로 만들었어요. 학과 소개와 교육과정, 새 소식은 <em class="hl-teal">학과 공식 사이트</em>에서 볼 수 있어요.</p>
-          <a class="go" href="http://ce.korea.ac.kr/main/main.html#HOME" target="_blank" rel="noopener noreferrer">학과 사이트 가기<span class="sr-only"> (새 탭)</span> <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="side" data-side="r">
-        <figure class="sheet sheet-shot">
-          <div class="shot shot-photo"><img src="ku_image.webp" alt="고려대학교 본관" width="2400" height="1687" loading="lazy"></div>
-          <figcaption>고려대학교 본관</figcaption>
-        </figure>
-      </div>
-    </li>
-  </ol>
+  </main>
 </body>
 </html>
