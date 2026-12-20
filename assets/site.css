@@ -42,8 +42,8 @@
 .btn-link.ghost:hover { color: var(--ink); border-color: var(--line-3); }
 
 /* 가운데 미리보기: 쪽 화면 그림 · 메타버스 · 문서 목차 */
-.view { display: flex; flex-direction: column; gap: 10px; }
-.view .cap { font-size: 11px; color: var(--ink-4); }
+.col-c .view { display: flex; flex-direction: column; gap: 10px; }
+.col-c .view .cap { font-size: 11px; color: var(--ink-4); }
 .shot { position: relative; aspect-ratio: 2 / 1; border: 1px solid var(--well-line); border-radius: var(--r-s); overflow: hidden; background: var(--well-2); }
 .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .demo { position: relative; aspect-ratio: 2 / 1; border: 1px solid var(--well-line); border-radius: var(--r-s); overflow: hidden; background: var(--well-2); }
@@ -75,7 +75,8 @@
 .rg-doc .sheet { --sheet-w: 1080px; }
 .rg-compare .sheet > .wrap { padding-top: 16px; }
 /* dash.css 와 이름이 같은 옛 클래스: 원래 쪽의 모양으로 되돌려요 */
-.sheet .note { display: block; min-height: 0; color: inherit; }
+.sheet .note { display: block; min-height: 0; }
+.rg-doc .sheet .note { color: inherit; }
 .rg-about section.sec { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: normal; color: inherit; }
 .rg-about .flow { flex-wrap: nowrap; }
 .rg-about .legend { line-height: inherit; }
