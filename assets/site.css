@@ -21,6 +21,7 @@
   --rg-gold: var(--gold-hi);
   /* 인쇄 */
   --print-bg: #ffffff;
+  --print-ink: #111111;
 }
 
 /* ── 머리띠: 쪽마다 있는 옛 a { color } 규칙이 메뉴 글자색을 바꾸지 않게 ── */
@@ -74,7 +75,7 @@
 .rg-doc .sheet { --sheet-w: 1080px; }
 .rg-compare .sheet > .wrap { padding-top: 16px; }
 /* dash.css 와 이름이 같은 옛 클래스: 원래 쪽의 모양으로 되돌려요 */
-.sheet .note { display: block; min-height: 0; }
+.sheet .note { display: block; min-height: 0; color: inherit; }
 .rg-about section.sec { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: normal; color: inherit; }
 .rg-about .flow { flex-wrap: nowrap; }
 .rg-about .legend { line-height: inherit; }
@@ -102,4 +103,8 @@
   .dash-top, .page-head { display: none; }
   body { background: var(--print-bg); }
   .sheet { width: auto; margin: 0; background: none; border: 0; border-radius: 0; }
+  /* 효과 비교는 쪽 제목이 제목 띠에 있어서 제목만 남겨요 */
+  .rg-compare .page-head { display: block; max-width: none; padding: 0 0 12px; }
+  .rg-compare .page-head .crumbs, .rg-compare .page-head .hero-rule { display: none; }
+  .rg-compare .page-head .hero-title, .rg-compare .page-head .hero-lead { text-align: left; color: var(--print-ink); }
 }
