@@ -68,6 +68,7 @@
 }
 .rg-compare .sheet { --sheet-w: 1360px; }
 .rg-doc .sheet { --sheet-w: 1080px; }
+.rg-compare .sheet > .wrap { padding-top: 16px; }
 /* dash.css 와 이름이 같은 옛 클래스: 원래 쪽의 모양으로 되돌려요 */
 .sheet .note { display: block; min-height: 0; }
 .rg-about section.sec { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: normal; color: inherit; }

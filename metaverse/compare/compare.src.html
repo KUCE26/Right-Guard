@@ -4,26 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Right Guard · 효과 비교</title>
-<link rel="icon" href="ku-emblem.webp">
+<meta name="theme-color" content="#72081f">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="assets/dash.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <style>
 :root {
-  --abyss: #05080b;
-  --face-top: #12303a;
-  --face: #0b1a20;
-  --face-deep: #071014;
-  --panel: rgba(11, 26, 32, .82);
-  --line: rgba(239, 217, 166, .14);
-  --gold: #c49a5a;
-  --gold-hi: #e9c983;
+  /* 대시보드 양식(dash.css) 토큰으로 이어 줌. --line · --gold · --gold-hi 는 dash.css 값을 그대로 써요 */
+  --abyss: var(--bg-c);
+  --face-top: var(--card-a);
+  --face: var(--card-b);
+  --face-deep: var(--sub-b);
+  --panel: var(--tile);
+  /* 아래 크림슨은 'Right Guard 설치' 쪽(장치 있음)을 가리키는 색이에요: 오른쪽 칸 테두리 · 막대 */
   --cr-hi: #c93a56;
   --cr: #a01334;
   --cr-mid: #880024;
   --cr-lo: #4a0011;
-  --ivory: #efe6d2;
-  --body: #b9b2a3;
-  --muted: #8e887b;
-  --teal: #73d2de;
+  --ivory: var(--ink);
+  --body: var(--ink-3);
+  --muted: var(--ink-4);
+  --teal: var(--link);
   --go: #3fd68a;
   --stop: #ff6b5b;
   --amber: #f4b942;
@@ -34,35 +41,15 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   color: var(--ivory);
-  background: var(--abyss);
+  font-size: 16px;
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   overflow-x: hidden;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(70% 50% at 50% 30%, rgba(10, 30, 38, .55) 0%, rgba(5, 8, 11, 0) 70%),
-    linear-gradient(rgba(5, 8, 11, .78), rgba(5, 8, 11, .9)),
-    url('ku_image.webp?v=3') center / cover no-repeat;
-}
 a { color: var(--teal); }
 .wrap { width: min(1360px, 100%); margin: 0 auto; padding: 0 20px; }
 .nw { white-space: nowrap; }
-
-/* ── 머리말 */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 14px; }
-.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.brand img { width: 40px; height: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
-.brand h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -0.015em; }
-.brand h1 b { font-weight: 800; } /* 'Right Guard'는 대시보드와 같은 아이보리 */
-.brand p { margin: 4px 0 0; font-size: 13.5px; color: var(--body); }
-.back { flex: none; font-size: 13px; font-weight: 600; color: var(--body); text-decoration: none; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(11,26,32,.6); }
-.back:hover { color: var(--ivory); border-color: rgba(201, 58, 86, .6); }
 
 /* ── 조작 막대 */
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
@@ -70,17 +57,17 @@ a { color: var(--teal); }
 .controls .lab { font-size: 12px; color: var(--muted); margin-right: 2px; }
 .btn, .seg button, select {
   font: inherit; font-size: 13px; font-weight: 600; color: var(--ivory);
-  background: #13252c; border: 1px solid rgba(239, 217, 166, .16); border-radius: 8px;
+  background: var(--btn); border: 1px solid var(--line-2); border-radius: 8px;
   padding: 7px 11px; cursor: pointer; line-height: 1.1;
 }
-.btn:hover, .seg button:hover, select:hover { border-color: rgba(201, 58, 86, .7); }
+.btn:hover, .seg button:hover, select:hover { border-color: var(--gold); }
 .btn:focus-visible, .seg button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-.btn.primary { background: linear-gradient(180deg, var(--cr) 0%, var(--cr-mid) 100%); border-color: var(--cr-hi); }
+.btn.primary { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
 .btn[disabled] { opacity: .45; cursor: default; }
-.seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid rgba(239, 217, 166, .16); }
-.seg button { border: 0; border-radius: 0; background: #13252c; padding: 7px 10px; }
-.seg button + button { border-left: 1px solid rgba(239, 217, 166, .12); }
-.seg button[aria-pressed="true"] { background: var(--cr-mid); color: #fff; }
+.seg { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid var(--line-2); }
+.seg button { border: 0; border-radius: 0; background: var(--btn); padding: 7px 10px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
 select { padding-right: 26px; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--body) 50%), linear-gradient(135deg, var(--body) 50%, transparent 50%); background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
 .clock { margin-left: auto; font-size: 13px; color: var(--body); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; }
 .clock b { color: var(--ivory); font-weight: 700; }
@@ -94,20 +81,20 @@ select { padding-right: 26px; appearance: none; background-image: linear-gradien
 .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
 .pane { --cut: 14px; position: relative; margin: 0; padding: 4px; clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)); background: linear-gradient(158deg, #59656b 0%, #2a3236 45%, #4a5459 100%); }
 .pane.dev { background: linear-gradient(158deg, var(--cr-hi) 0%, var(--cr) 18%, var(--cr-lo) 46%, var(--cr-mid) 66%, var(--cr-hi) 100%); }
-.pane .view { position: relative; aspect-ratio: 16 / 10; clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px); background: #0d0a0b; overflow: hidden; }
+.pane .view { position: relative; aspect-ratio: 16 / 10; clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px); background: var(--well-2); overflow: hidden; }
 .pane iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .ph { position: absolute; inset: 0; pointer-events: none; }
-.tag { position: absolute; left: 12px; top: 10px; display: flex; flex-direction: column; gap: 2px; padding: 7px 11px 8px; border-radius: 8px; background: rgba(8, 14, 17, .78); border: 1px solid var(--line); backdrop-filter: blur(4px); }
+.tag { position: absolute; left: 12px; top: 10px; display: flex; flex-direction: column; gap: 2px; padding: 7px 11px 8px; border-radius: 8px; background: var(--demo-pill); border: 1px solid var(--line); backdrop-filter: blur(4px); }
 .tag b { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
 .tag span { font-size: 11.5px; color: var(--body); }
 .pane.dev .tag b { color: #ffd0d8; }
-.led { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: rgba(8, 14, 17, .78); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; }
+.led { position: absolute; right: 12px; top: 10px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: var(--demo-pill); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; }
 .led .face { width: 34px; height: 22px; border-radius: 4px; background: #0b0d0f; display: grid; place-items: center; font-size: 16px; line-height: 1; border: 1px solid rgba(255,255,255,.08); }
 .led.go .face { color: var(--go); text-shadow: 0 0 8px var(--go); }
 .led.stop .face { color: var(--stop); text-shadow: 0 0 8px var(--stop); }
 .led.none { color: var(--muted); font-weight: 600; }
 .mini { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.mini div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 5px 9px 6px; border-radius: 8px; background: rgba(8, 14, 17, .74); border: 1px solid var(--line); }
+.mini div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 5px 9px 6px; border-radius: 8px; background: var(--demo-pill); border: 1px solid var(--line); }
 .mini small { font-size: 11.5px; color: var(--body); white-space: nowrap; }
 .mini b { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .mini b.bad { color: var(--stop); }
@@ -121,12 +108,12 @@ select { padding-right: 26px; appearance: none; background-image: linear-gradien
 .toast.ok { background: rgba(12, 82, 48, .9); top: auto; bottom: 64px; transform: translate(-50%, 0) scale(.92); }
 .toast.ok.show { transform: translate(-50%, 0) scale(1); }
 .toast.ok b { font-size: 15px; }
-.cover { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(5, 8, 11, .72); font-size: 14px; color: var(--body); text-align: center; padding: 20px; }
+.cover { position: absolute; inset: 0; display: grid; place-items: center; background: var(--demo-pill); font-size: 14px; color: var(--body); text-align: center; padding: 20px; }
 .cover[hidden] { display: none; }
 .cover b { display: block; color: var(--ivory); font-size: 16px; margin-bottom: 6px; }
-.bar { width: min(240px, 70%); height: 6px; margin: 10px auto 0; border-radius: 3px; background: rgba(255,255,255,.12); overflow: hidden; }
-.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cr), var(--cr-hi)); transition: width .2s; }
-.recent { margin: 4px 0 0; padding: 7px 12px 8px; font-size: 12.5px; color: var(--body); min-height: 2.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(6, 11, 14, .94); border-radius: 0 0 10px 10px; }
+.bar { width: min(240px, 70%); height: 6px; margin: 10px auto 0; border-radius: 3px; background: var(--bar-track); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--bar-a), var(--bar-b)); transition: width .2s; }
+.recent { margin: 4px 0 0; padding: 7px 12px 8px; font-size: 12.5px; color: var(--body); min-height: 2.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--well-2); border-radius: 0 0 10px 10px; }
 .recent em { font-style: normal; font-weight: 700; }
 .recent em.bad { color: var(--stop); }
 .recent em.warn { color: var(--amber); }
@@ -148,7 +135,7 @@ section.card h2 small { font-size: 13px; font-weight: 500; color: var(--body); }
 .kv { gap: 5px; }
 .kv .num { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .kv .num small { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 4px; }
-.kv .meter { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+.kv .meter { height: 6px; border-radius: 3px; background: var(--bar-track); overflow: hidden; }
 .kv .meter i { display: block; height: 100%; width: 0; border-radius: 3px; transition: width .4s; }
 .kv.a .meter i { background: #8f9aa0; }
 .kv.b .meter i { background: linear-gradient(90deg, var(--cr), var(--cr-hi)); }
@@ -163,10 +150,10 @@ section.card h2 small { font-size: 13px; font-weight: 500; color: var(--body); }
 
 /* ── 가정 */
 .assume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-.as { padding: 14px; border-radius: 10px; background: rgba(5, 12, 15, .55); border: 1px solid var(--line); }
+.as { padding: 14px; border-radius: 10px; background: var(--well); border: 1px solid var(--line); }
 .as label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; font-weight: 700; }
 .as output { font-size: 18px; font-weight: 800; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
-.as input[type=range] { width: 100%; margin: 10px 0 6px; accent-color: var(--cr-hi); }
+.as input[type=range] { width: 100%; margin: 10px 0 6px; accent-color: var(--gold); }
 .as p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 .as-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
 .as-actions span { font-size: 12.5px; color: var(--muted); }
@@ -201,10 +188,6 @@ footer a { color: var(--body); }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .top { flex-direction: column-reverse; align-items: flex-start; gap: 10px; padding-top: 16px; }
-  .brand h1 { font-size: 21px; }
-  .brand p { font-size: 12.5px; }
-  .brand img { width: 34px; }
   .controls { padding: 10px; gap: 8px; }
   .controls .grp { flex-wrap: wrap; }
   .mini { left: 8px; right: 8px; bottom: 8px; gap: 5px; }
@@ -228,18 +211,38 @@ footer a { color: var(--body); }
 }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <img src="ku-emblem.webp" alt="고려대학교 엠블럼" width="164" height="220">
-      <div>
-        <h1><b>Right Guard</b> 있을 때 vs 없을 때</h1>
-        <p>같은 보문역 사거리, 같은 사람과 차. 장치만 다릅니다.</p>
+<body class="rg-page rg-compare">
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="/">
+          <img src="assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">CRP 팀 프로젝트</span>
       </div>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="index.html">대시보드</a>
+        <a href="about.html">Right Guard란?</a>
+        <a href="RightGuard_Metaverse.html">메타버스 시연</a>
+        <a href="compare.html" aria-current="page">효과 비교</a>
+        <a href="Right_Guard_모형데모_설계가이드.html">설계 가이드</a>
+        <a href="Right_Guard_실행일정_체크리스트.html">체크리스트</a>
+      </nav>
+      <a class="top-btn" href="/">← KUCE26 홈</a>
     </div>
-    <a class="back" href="index.html">대시보드로</a>
   </header>
+  <div class="page-head">
+    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; 프로젝트 및 작업 &nbsp;›&nbsp; <a href="index.html">Right Guard</a> &nbsp;›&nbsp; 효과 비교</nav>
+    <h1 class="hero-title"><b>Right Guard</b> 있을 때 vs 없을 때</h1>
+    <p class="hero-lead">같은 보문역 사거리, 같은 사람과 차. 장치만 다릅니다.</p>
+    <div class="hero-rule" aria-hidden="true"><svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg></div>
+  </div>
+<div class="sheet">
+<div class="wrap">
 
   <div class="controls" role="toolbar" aria-label="비교 조작">
     <button class="btn primary" id="play" aria-pressed="true">일시정지</button>
@@ -370,6 +373,7 @@ footer a { color: var(--body); }
     '통행하려고 하는 때' 일시정지: <a href="https://mediahub.seoul.go.kr/archives/2003631" target="_blank" rel="noopener">서울시 미디어허브</a><br>
     시뮬레이션: Right Guard 메타버스(보문역 사거리) 비교 모드 · Team Right Guard · 고려대학교 KU CreativeX CRP
   </footer>
+</div>
 </div>
 
 <script>
