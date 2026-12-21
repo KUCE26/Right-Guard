@@ -1,4 +1,4 @@
-/* Right Guard 사이트 전용 스타일 (공통 양식은 dash.css v4.1.0 — 그 파일은 고치지 않아요).
+/* Right Guard 사이트 전용 스타일 (공통 양식은 dash.css v4.2.0 — 그 파일은 고치지 않아요).
    색은 dash.css 토큰과 아래 :root 토큰으로만 써요.
    쪽 구성: 대시보드(index.html, body.rg-home) · 내용 쪽(about · compare · 두 문서, body.rg-page).
    내용 쪽은 머리띠 → 제목 띠(.page-head) → 판 한 장(.sheet) 안에 원래 쪽의 내용이 그대로 놓여요.

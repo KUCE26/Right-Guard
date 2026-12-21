@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="assets/dash.css?v=5">
-<link rel="stylesheet" href="assets/site.css?v=7">
+<link rel="stylesheet" href="assets/dash.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=8">
 <style>
 /* 문서 색 토큰: 머리띠(dash.css)와 이름이 겹쳐 :root 대신 문서 판(.doc) 안에만 둬요 */
 .doc{
@@ -315,4 +315,5 @@ if(rb) rb.addEventListener('click', function(){
   }
 });
 refresh();
-</script></div></div></body></html>
+</script></div></div><script>/* 휴대폰 폭에서 메뉴 줄이 옆으로 넘칠 때, 지금 쪽 메뉴가 보이게 줄을 옮겨요 */(function () { var n = document.querySelector('.top-nav'), a = n && n.querySelector('[aria-current]'); if (!a || n.scrollWidth <= n.clientWidth) return; var N = n.getBoundingClientRect(), A = a.getBoundingClientRect(); n.scrollLeft += A.left + A.width / 2 - (N.left + N.width / 2); })();</script>
+</body></html>
