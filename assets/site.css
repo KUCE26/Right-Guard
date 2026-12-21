@@ -59,6 +59,11 @@
 .doc-list div:last-child { border-bottom: 0; }
 .doc-list .n { flex: none; width: 1.6em; font-family: var(--serif); font-weight: 700; color: var(--gold-hi); }
 .doc-list .t { font-weight: 600; color: var(--ink); }
+/* 최종 포스터 · 최종 영상(목차 06 · 07) */
+.poster-view { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.poster-view img { display: block; width: 100%; height: auto; border: 1px solid var(--well-line); border-radius: var(--r-s); background: var(--well-2); }
+.vid video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--well-2); border: 1px solid var(--well-line); border-radius: var(--r-s); }
+@media (max-width: 560px) { .poster-view { grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 12px; } }
 
 /* ── 내용 쪽: 제목 띠 · 판 한 장 ── */
 .page-head { max-width: 1280px; margin: 0 auto; padding: 16px clamp(16px, 4vw, 40px) 0; }

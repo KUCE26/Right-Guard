@@ -14,6 +14,8 @@
 | `compare.html` | 효과 비교 — 장치 있을 때 vs 없을 때 |
 | `Right_Guard_모형데모_설계가이드.html` | 모형 데모 설계 가이드(인쇄용 문서) |
 | `Right_Guard_실행일정_체크리스트.html` | 실행 일정 & 체크리스트(체크 상태 저장 키 `rg_checklist_v2`) |
+| `files/right-guard-poster.pdf` | 최종 학술 포스터(A3). 첫 화면 목차 06에서 미리보기 · 받기 |
+| `media/right-guard-final.mp4` | 최종 발표 영상(6분 58초, 1080p, 84.3MB · 앞쪽 색인). 첫 화면 목차 07에서 재생 · 받기. GitHub에는 100MB 넘는 파일이 올라가지 않아요 |
 
 ## 고친 뒤 다시 만들기
 
