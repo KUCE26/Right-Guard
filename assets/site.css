@@ -1,4 +1,4 @@
-/* Right Guard 사이트 전용 스타일 (공통 양식은 dash.css v4.0.0 — 그 파일은 고치지 않아요).
+/* Right Guard 사이트 전용 스타일 (공통 양식은 dash.css v4.1.0 — 그 파일은 고치지 않아요).
    색은 dash.css 토큰과 아래 :root 토큰으로만 써요.
    쪽 구성: 대시보드(index.html, body.rg-home) · 내용 쪽(about · compare · 두 문서, body.rg-page).
    내용 쪽은 머리띠 → 제목 띠(.page-head) → 판 한 장(.sheet) 안에 원래 쪽의 내용이 그대로 놓여요.
@@ -14,7 +14,7 @@
   --demo-pill: rgba(10, 10, 12, .85);
   --demo-pill-ink: #f5f5f7;
   /* 내용 쪽에서 판 위에 붙어 있는 목차 막대 */
-  --sticky: rgba(22, 22, 24, .96);
+  --sticky: rgba(40, 40, 42, .96);
   /* 두 문서 쪽: 문서 안에서 --ink · --line · --gold 를 다시 정의하므로, 대시보드 값을 다른 이름으로 넘겨줘요 */
   --rg-ink: var(--ink);
   --rg-line: var(--line);

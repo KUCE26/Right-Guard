@@ -1,6 +1,7 @@
-/* KUCE26 대시보드 양식 — 정본 v4.0.0 (매트 블랙 · 딥 크림슨)
+/* KUCE26 대시보드 양식 — 정본 v4.1.0 (차콜 · 딥 크림슨)
    공통 파일이에요. 저장소마다 같은 사본을 두고, 다른 저장소의 주소로 불러오지 않아요.
    색은 맨 위 :root 토큰으로만 쓰고, 사이트 전용 스타일은 site.css 에 둬요.
+   v4.1.0: 바탕 · 판 · 선 · 우물 토큰을 한 톤(+18) 밝혀 칠흑 대신 차콜로 했어요. 밝아진 바탕에서도 4.5:1을 지키려고 강조색(--gold · --gold-hi)과 --ink-4 를 살짝 밝혔어요(토큰 값만, 이름 · 부품은 그대로).
    v4.0.0: 바탕을 남색에서 매트 블랙으로, 강조색을 금색에서 크림슨 계열로 바꿨어요(토큰 값만 바뀌고 이름 · 부품은 그대로).
    - 토큰 이름의 「gold」는 이제 「강조색」이라는 뜻이에요. 어두운 바탕 위 글자로도, --on-gold(짙은 글자)를 얹는 바탕으로도 4.5:1 이상이에요.
    - 「cream」 토큰은 목차 줄 색이에요. v4부터 어두운 줄이에요(종이처럼 밝은 면이 필요한 쪽은 그 사이트 CSS에서 범위를 좁혀 다시 정해요). */
@@ -17,69 +18,69 @@
   --nav-ink: #f3e9e9;
   --nav-mark: #f8eedd;
   /* 바탕 */
-  --bg-a: #111113;
-  --bg-b: #0c0c0d;
-  --bg-c: #080809;
+  --bg-a: #232325;
+  --bg-b: #1e1e1f;
+  --bg-c: #1a1a1b;
   /* 글자 */
   --ink: #ffffff;
   --ink-2: #e5e5ea;
   --ink-3: #c7c7cc;
-  --ink-4: #a1a1a8;
+  --ink-4: #a8a8af;
   /* 강조색(이름은 gold 그대로) */
-  --gold: #ea5d6d;
-  --gold-hi: #f27583;
+  --gold: #ee7c89;
+  --gold-hi: #f48a96;
   --gold-soft: #f5b6be;
   --gold-line: #8c3341;
   --gold-dim: #5e2a32;
-  --gold-glow: rgba(234, 93, 109, .5);
-  --gold-ring: rgba(234, 93, 109, .2);
+  --gold-glow: rgba(238, 124, 137, .5);
+  --gold-ring: rgba(238, 124, 137, .2);
   --on-gold: #1d0b0f;
   --on-gold-sub: #3a1218;
   --tag-ink: #f2a9b2;
   --tag-line: #8c3341;
   --icon: #ee8c97;
   /* 판 */
-  --card-a: #1d1d20;
-  --card-b: #161618;
-  --panel-a: #1a1a1c;
-  --panel-b: #141416;
-  --side-a: #161618;
-  --side-b: #1b1b1e;
-  --sub-a: #1c1c1f;
-  --sub-b: #161618;
-  --strip-a: #1c1c1f;
-  --strip-b: #161618;
-  --line: #2a2a2e;
-  --line-2: #3a3a40;
-  --line-3: #5a5a62;
-  --hair: #2c2c31;
-  --rule: #34343a;
-  --strip-line: #2e2e33;
-  --well: #0e0e10;
-  --well-line: #26262a;
-  --well-2: #0a0a0b;
-  --well-2-line: #222226;
-  --tile: #18181a;
-  --btn: #222225;
+  --card-a: #2f2f32;
+  --card-b: #28282a;
+  --panel-a: #2c2c2e;
+  --panel-b: #262628;
+  --side-a: #28282a;
+  --side-b: #2d2d30;
+  --sub-a: #2e2e31;
+  --sub-b: #28282a;
+  --strip-a: #2e2e31;
+  --strip-b: #28282a;
+  --line: #3c3c40;
+  --line-2: #4c4c52;
+  --line-3: #6c6c74;
+  --hair: #3e3e43;
+  --rule: #46464c;
+  --strip-line: #404045;
+  --well: #202022;
+  --well-line: #38383c;
+  --well-2: #1c1c1d;
+  --well-2-line: #343438;
+  --tile: #2a2a2c;
+  --btn: #343437;
   --pill: rgba(255, 255, 255, .06);
   --tab: rgba(255, 255, 255, .05);
   --tab-ink: #e5e5ea;
   --shadow: rgba(0, 0, 0, .4);
   --shadow-2: rgba(0, 0, 0, .5);
-  --node: #161618;
+  --node: #28282a;
   /* 목차 줄(이름은 cream 그대로, v4부터 어두운 줄) */
-  --cream-a: #1f1f22;
-  --cream-b: #19191b;
-  --cream-line: #2e2e33;
+  --cream-a: #313134;
+  --cream-b: #2b2b2d;
+  --cream-line: #404045;
   --cream-edge: #5e2a32;
   --cream-ink: #f5f5f7;
   --cream-sub: #b8b8bf;
   --cream-num: #e98a95;
-  --cream-on: #ea5d6d;
+  --cream-on: #ee7c89;
   /* 막대 */
   --bar-a: #7a1d2a;
-  --bar-b: #ea5d6d;
-  --bar-track: #232326;
+  --bar-b: #ee7c89;
+  --bar-track: #353538;
   /* 글꼴 · 모서리 */
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --serif: "Noto Serif KR", "Nanum Myeongjo", Georgia, "Times New Roman", serif;
