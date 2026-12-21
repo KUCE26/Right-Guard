@@ -1,5 +1,5 @@
 /* Right Guard 대시보드: 오른쪽 목차 줄을 누르면 가운데 미리보기와 오른쪽 아래 세부 칸이 바뀌어요.
-   글은 모두 이 사이트의 쪽(about · compare · 메타버스 · 두 문서)에 적힌 것에서 가져왔어요.
+   글은 모두 이 사이트의 쪽(about · compare · 메타버스 · 두 문서)과 최종 포스터 · 영상에 적힌 것에서 가져왔어요.
    기록은 남기지 않아요(저장소 · 추적 없음). 스크립트가 없으면 HTML 에 적어 둔 「메타버스 시연」이 그대로 보여요. */
 (function () {
   'use strict';
@@ -53,6 +53,25 @@
       head: 'DOCUMENT (체크리스트)',
       rows: [['구성', '완료한 것 · 일정 · 역할별 체크'], ['체크 상태', '실시간 공유 또는 브라우저 저장'], ['날짜', '예상']],
       foot: '역할별 할 일과 진행 상황을 체크해 공유해요'
+    },
+    {
+      feat: '최종 포스터 · 학술 포스터 A3',
+      view: 'poster', img: 'assets/img/final-poster.jpg', alt: 'Right Guard 최종 학술 포스터 첫 화면: 제목, 초록, 서론, 제안 방법, 시제품 사진, 시뮬레이션 결과, 결론',
+      list: [['01', 'ABSTRACT · 초록'], ['02', 'INTRODUCTION · 서론'], ['03', 'PROPOSED APPROACH · 시스템 구성 · 판단 규칙'], ['04', 'PROTOTYPE · 시제품'], ['05', 'SIMULATION RESULT · 시뮬레이션 결과'], ['06', 'CONCLUSIONS & DISCUSSIONS · 결론']],
+      tags: '레이더 기반 우회전 보행자 경고 장치 • 메타버스 시뮬레이션과 실증 계획',
+      links: [['files/right-guard-poster.pdf', 'PDF 받기 · 2.1MB', '', 'Right Guard 최종 포스터.pdf']],
+      head: 'POSTER (최종 포스터)',
+      rows: [['판', 'A3 세로 · 1쪽'], ['시제품 사진', '센서 유닛 · LED 유닛 5장'], ['일시정지 이행률', '64% → 92%', 92], ['다음 단계', '보문역 시범 설치(2~3월 예정)']],
+      foot: '초록부터 결론까지 여섯 절을 한 장에 담은 최종 학술 포스터예요'
+    },
+    {
+      feat: '최종 영상 · 발표 영상',
+      view: 'video', src: 'media/right-guard-final.mp4', img: 'assets/img/final-video.jpg', label: 'Right Guard 최종 영상',
+      tags: '문제 • 작동 원리 • 실내 시연 • 야외 시연 • 자막',
+      links: [['media/right-guard-final.mp4', '영상 받기 · 84.3MB', '', 'Right Guard 최종 영상.mp4']],
+      head: 'VIDEO (최종 영상)',
+      rows: [['길이', '6분 58초'], ['화면', '1920×1080 · 자막'], ['담은 것', '문제 · 작동 원리 · 시연'], ['크기', '84.3MB']],
+      foot: '팀이 만든 최종 발표 영상이에요 · 재생기 메뉴에서 속도를 바꿀 수 있어요'
     }
   ];
 
@@ -88,6 +107,16 @@
         (live ? '<iframe src="' + META + '" title="Right Guard 메타버스 자동 시연" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>' : '') +
         '<span class="demo-pill"><i aria-hidden="true"></i>' + (live ? '자동 시연 재생 중' : '시연 화면') + '</span></div>';
     },
+    /* 최종 포스터: 왼쪽 세로 포스터, 오른쪽 절 목록 */
+    poster: function (g) {
+      return '<div class="poster-view"><img src="' + esc(g.img) + '" width="640" height="905" alt="' + esc(g.alt) + '">' +
+        '<div class="view"><span class="cap">포스터 구성</span><div class="doc-list">' + g.list.map(function (x) {
+          return '<div><span class="n">' + esc(x[0]) + '</span><span class="t">' + esc(x[1]) + '</span></div>';
+        }).join('') + '</div></div></div>';
+    },
+    video: function (g) {
+      return '<div class="vid"><video controls preload="metadata" playsinline poster="' + esc(g.img) + '" src="' + esc(g.src) + '" aria-label="' + esc(g.label) + '"></video></div>';
+    },
     list: function (g) {
       return '<div class="view"><span class="cap">문서 목차</span><div class="doc-list">' + g.list.map(function (x) {
         return '<div><span class="n">' + esc(x[0]) + '</span><span class="t">' + esc(x[1]) + '</span></div>';
@@ -104,12 +133,12 @@
     if (key !== shown) {
       shown = key;
       var box = $('feat-view');
-      box.className = 'well' + (g.view === 'list' ? ' text' : '');
+      box.className = 'well' + (g.view === 'list' || g.view === 'poster' ? ' text' : '');
       box.innerHTML = VIEWS[g.view](g);
     }
     $('feat-tags').textContent = g.tags;
     $('feat-action').innerHTML = g.links.map(function (l) {
-      return '<a class="btn-link' + (l[2] ? ' ' + l[2] : '') + '" href="' + esc(l[0]) + '">' + esc(l[1]) + '</a>';
+      return '<a class="btn-link' + (l[2] ? ' ' + l[2] : '') + '" href="' + esc(l[0]) + '"' + (l[3] ? ' download="' + esc(l[3]) + '"' : '') + '>' + esc(l[1]) + '</a>';
     }).join('');
     $('detail-head').textContent = g.head;
     $('detail-rows').innerHTML = g.rows.map(function (r) {
